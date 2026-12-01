@@ -1,0 +1,21 @@
+// Static site: Cloudflare serves dist/ as plain assets, no Worker code.
+// Without this file `wrangler deploy` in Workers Builds runs its auto-setup
+// (adds the Astro SSR adapter, rebuilds) and hangs until the build times out.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "waldex",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "routes": [
+    { "pattern": "strefaexpo.pl", "custom_domain": true },
+    { "pattern": "www.strefaexpo.pl", "custom_domain": true }
+  ],
+  "assets": {
+    "directory": "./dist",
+    // astro.config: trailingSlash 'never' + build.format 'directory',
+    // so /uslugi serves dist/uslugi/index.html and /uslugi/ redirects to /uslugi.
+    "html_handling": "drop-trailing-slash",
+    "not_found_handling": "404-page"
+  },
+  "observability": { "enabled": true }
+}
