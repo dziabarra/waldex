@@ -1,0 +1,386 @@
+---
+/**
+ * Strona miasta: "Stoiska targowe <miasto>". Jeden szablon dla PL i EN,
+ * treść z src/data/miasta/<slug>.ts. Realizacje dobiera po polu `city`.
+ */
+import { getCollection } from 'astro:content';
+import BaseLayout from '@layouts/BaseLayout.astro';
+import RealizacjaCard from '@components/RealizacjaCard.astro';
+import { t, localizedUrl } from '@i18n/utils';
+import type { Locale } from '@i18n/routes';
+import type { City } from '~/data/miasta/types';
+import { CITIES } from '~/data/miasta';
+
+interface Props {
+  city: City;
+  locale: Locale;
+}
+
+const { city, locale } = Astro.props;
+const c = city.content[locale];
+
+const L = {
+  pl: {
+    hub: 'Stoiska targowe',
+    pricesHeading: 'Ile to kosztuje',
+    pricesLead:
+      'Orientacyjne widełki netto na 2026 rok, bez opłat dla organizatora targów (powierzchnia, prąd, rejestracja). Dokładną cenę podajemy po briefie, zwykle w ciągu jednego dnia roboczego.',
+    pricesCols: ['Powierzchnia', 'Stoisko modułowe', 'Stoisko na zamówienie'],
+    pricesRows: [
+      ['9 m² (3×3)', '8 000-15 000 zł', '18 000-30 000 zł'],
+      ['30 m² (5×6)', '25 000-45 000 zł', '45 000-90 000 zł'],
+      ['80 m² (8×10)', '65 000-120 000 zł', '110 000-220 000 zł'],
+    ],
+    pricesMore: 'Z czego składa się cena stoiska',
+    processHeading: 'Co robimy',
+    process: [
+      'Projekt i wizualizacje 3D, zanim cokolwiek wytniemy',
+      'Produkcja we własnej hali: CNC, druk UV, logotypy, meble',
+      'Transport i slot rozładunku uzgodniony z organizatorem',
+      'Montaż przez naszą ekipę, gotowe na otwarcie targów',
+      'Demontaż i magazyn elementów do następnej edycji',
+    ],
+    processMore: 'Cały proces krok po kroku',
+    casesHere: `Nasze stoiska ${c.inCity}`,
+    casesOther: 'Wybrane realizacje',
+    faqHeading: 'Częste pytania',
+    sourcesHeading: 'Źródła',
+    checked: 'Stan na',
+    sourcesNote:
+      'Zasady zabudowy zmieniają się między edycjami. Zawsze obowiązuje regulamin konkretnych targów, my sprawdzamy go przy każdym projekcie.',
+    ctaHeading: `Wystawiasz się ${c.inCity}?`,
+    ctaLead: 'Napisz, jakie targi, termin i ile metrów. Wstępną wycenę dostaniesz w ciągu jednego dnia roboczego.',
+    otherCities: 'Inne miasta',
+    serviceType: 'Projekt i zabudowa stoisk targowych',
+  },
+  en: {
+    hub: 'Exhibition stands',
+    pricesHeading: 'What it costs',
+    pricesLead:
+      'Indicative net price ranges for 2026 in PLN, excluding the organiser’s fees (floor space, power, registration). We give an exact quote after the brief, usually within one working day.',
+    pricesCols: ['Floor area', 'Modular stand', 'Custom-built stand'],
+    pricesRows: [
+      ['9 m² (3×3)', 'PLN 8,000-15,000', 'PLN 18,000-30,000'],
+      ['30 m² (5×6)', 'PLN 25,000-45,000', 'PLN 45,000-90,000'],
+      ['80 m² (8×10)', 'PLN 65,000-120,000', 'PLN 110,000-220,000'],
+    ],
+    pricesMore: 'What goes into the price of a stand',
+    processHeading: 'What we do',
+    process: [
+      'Design and 3D visuals before anything gets cut',
+      'Production in our own workshop: CNC, UV print, logos, furniture',
+      'Transport and an unloading slot agreed with the organiser',
+      'Build-up by our own crew, ready for opening day',
+      'Dismantling and storage of reusable parts for the next edition',
+    ],
+    processMore: 'The full process step by step',
+    casesHere: `Our stands ${c.inCity}`,
+    casesOther: 'Selected projects',
+    faqHeading: 'Frequently asked questions',
+    sourcesHeading: 'Sources',
+    checked: 'Checked on',
+    sourcesNote:
+      'Build rules change between editions. The regulations of the specific fair always apply, and we check them for every project.',
+    ctaHeading: `Exhibiting ${c.inCity}?`,
+    ctaLead: 'Tell us the fair, the dates and the floor area. You will get an initial quote within one working day.',
+    otherCities: 'Other cities',
+    serviceType: 'Trade fair stand design and build',
+  },
+}[locale];
+
+const all = await getCollection(
+  'realizacje',
+  (e) => e.data.locale === locale && !e.data.draft,
+);
+const byDate = (a: (typeof all)[number], b: (typeof all)[number]) =>
+  b.data.publishedAt.getTime() - a.data.publishedAt.getTime();
+const local = all.filter((e) => e.data.city === city.realizacjeCity).sort(byDate);
+const cases = (local.length > 0 ? local : all.filter((e) => e.data.featured).sort(byDate)).slice(0, 3);
+
+const hubPath = 'stoiska-targowe';
+const path = `${hubPath}/${city.slug}`;
+const others = CITIES.filter((x) => x.slug !== city.slug);
+const fmtDate = new Intl.DateTimeFormat(locale === 'pl' ? 'pl-PL' : 'en-GB', {
+  dateStyle: 'long',
+}).format(new Date(city.checkedAt));
+
+const site = Astro.site ?? new URL('https://strefaexpo.pl');
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    serviceType: L.serviceType,
+    name: c.h1,
+    description: c.metaDescription,
+    url: new URL(localizedUrl(locale, path), site).toString(),
+    areaServed: { '@type': 'City', name: city.areaServed },
+    provider: {
+      '@type': 'Organization',
+      name: 'Strefa Expo',
+      url: site.toString(),
+    },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: c.faq.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      {
+        '@type': 'ListItem',
+        position: 1,
+        name: L.hub,
+        item: new URL(localizedUrl(locale, hubPath), site).toString(),
+      },
+      {
+        '@type': 'ListItem',
+        position: 2,
+        name: c.name,
+        item: new URL(localizedUrl(locale, path), site).toString(),
+      },
+    ],
+  },
+];
+
+const h2 = 'text-[length:var(--text-h2)] leading-[var(--leading-h2)] font-semibold';
+const bullet = 'text-[var(--color-rust)] font-mono text-sm';
+---
+
+<BaseLayout
+  locale={locale}
+  title={`${c.metaTitle} | ${t(locale, 'site.name')}`}
+  description={c.metaDescription}
+  canonicalPath={path}
+>
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+
+  <section class="container-default pt-12 md:pt-24">
+    <p class="font-mono text-xs uppercase tracking-widest text-[var(--color-rust)]">
+      <a href={localizedUrl(locale, hubPath)} class="hover:underline">{L.hub}</a>
+      <span class="text-[var(--color-iron)] mx-2">/</span>
+      <span class="text-[var(--color-iron)]">{c.name}</span>
+    </p>
+    <h1
+      class="mt-6 text-[length:var(--text-h1)] leading-[var(--leading-h1)] font-semibold tracking-tight max-w-[22ch]"
+    >
+      {c.h1}
+    </h1>
+    <p class="mt-6 max-w-[62ch] text-[var(--color-iron)] text-lg">{c.lead}</p>
+    <a
+      href={localizedUrl(locale, 'kontakt')}
+      class="inline-block mt-8 bg-[var(--color-ink)] text-[var(--color-paper)] px-6 py-4 text-sm uppercase tracking-widest hover:bg-[var(--color-rust)] transition-colors"
+    >
+      {t(locale, 'cta.brief')}
+    </a>
+  </section>
+
+  <section class="container-default mt-24 md:mt-32">
+    <h2 class={h2}>{c.venuesHeading}</h2>
+    <div class="mt-10 grid grid-cols-1 md:grid-cols-2 gap-10">
+      {
+        c.venues.map((v) => (
+          <div class="border-t border-[var(--color-iron)] pt-6">
+            <h3 class="text-[length:var(--text-h3)] font-semibold">{v.name}</h3>
+            <p class="mt-1 font-mono text-sm text-[var(--color-iron)]">{v.address}</p>
+            <ul class="mt-5 space-y-2 list-none p-0">
+              {v.facts.map((f) => (
+                <li class="flex gap-3 text-[var(--color-iron)]">
+                  <span class={bullet}>/</span>
+                  <span>{f}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="container-default mt-24 md:mt-32">
+    <h2 class={`${h2} max-w-[28ch]`}>{c.rulesHeading}</h2>
+    {c.rulesLead && <p class="mt-6 max-w-[62ch] text-lg">{c.rulesLead}</p>}
+    <div class="mt-10 grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-12">
+      {
+        c.rules.map((g) => (
+          <div>
+            <h3 class="font-mono text-xs uppercase tracking-widest text-[var(--color-rust)]">
+              {g.title}
+            </h3>
+            <ul class="mt-4 space-y-2 list-none p-0">
+              {g.items.map((i) => (
+                <li class="flex gap-3">
+                  <span class={bullet}>/</span>
+                  <span>{i}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="container-default mt-24 md:mt-32">
+    <h2 class={h2}>{c.fairsHeading}</h2>
+    <ul class="mt-8 list-none p-0 divide-y divide-[var(--color-concrete)] max-w-[60ch]">
+      {
+        c.fairs.map((f) => (
+          <li class="py-3 grid grid-cols-[1fr_auto] gap-6 items-baseline">
+            {f.path ? (
+              <a href={localizedUrl(locale, f.path)} class="font-semibold hover:text-[var(--color-rust)]">
+                {f.name}
+              </a>
+            ) : (
+              <span class="font-semibold">{f.name}</span>
+            )}
+            <span class="font-mono text-sm text-[var(--color-iron)] tabular-nums">{f.when}</span>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class="container-default mt-24 md:mt-32 grid grid-cols-1 md:grid-cols-2 gap-16">
+    <div>
+      <h2 class={h2}>{L.pricesHeading}</h2>
+      <p class="mt-6 text-[var(--color-iron)]">{L.pricesLead}</p>
+      <table class="mt-8 w-full text-sm">
+        <thead>
+          <tr class="text-left font-mono text-xs uppercase tracking-widest text-[var(--color-iron)]">
+            {L.pricesCols.map((col) => <th class="pb-3 pr-4 font-normal">{col}</th>)}
+          </tr>
+        </thead>
+        <tbody>
+          {
+            L.pricesRows.map((row) => (
+              <tr class="border-t border-[var(--color-concrete)]">
+                {row.map((cell, i) => (
+                  <td class={`py-3 pr-4 tabular-nums ${i === 0 ? 'font-semibold' : ''}`}>{cell}</td>
+                ))}
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+      <a
+        href={localizedUrl(locale, 'blog/ile-kosztuje-stoisko-targowe')}
+        class="inline-block mt-6 font-mono text-sm uppercase tracking-widest hover:text-[var(--color-rust)]"
+      >
+        {L.pricesMore} →
+      </a>
+    </div>
+    <div>
+      <h2 class={h2}>{L.processHeading}</h2>
+      <ol class="mt-8 space-y-3 list-none p-0">
+        {
+          L.process.map((p, i) => (
+            <li class="flex gap-4">
+              <span class="font-mono text-sm text-[var(--color-rust)]">{`0${i + 1}`}</span>
+              <span>{p}</span>
+            </li>
+          ))
+        }
+      </ol>
+      <a
+        href={localizedUrl(locale, 'uslugi')}
+        class="inline-block mt-6 font-mono text-sm uppercase tracking-widest hover:text-[var(--color-rust)]"
+      >
+        {L.processMore} →
+      </a>
+    </div>
+  </section>
+
+  {
+    cases.length > 0 && (
+      <section class="container-default mt-24 md:mt-32">
+        <div class="flex items-baseline justify-between gap-6 flex-wrap">
+          <h2 class={h2}>{local.length > 0 ? L.casesHere : L.casesOther}</h2>
+          <a
+            href={localizedUrl(locale, 'realizacje')}
+            class="font-mono text-sm uppercase tracking-widest hover:text-[var(--color-rust)] transition-colors"
+          >
+            {t(locale, 'cta.see_realizations')} →
+          </a>
+        </div>
+        <ul class="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-12 list-none p-0">
+          {cases.map((entry) => (
+            <li>
+              <RealizacjaCard entry={entry} locale={locale} />
+            </li>
+          ))}
+        </ul>
+      </section>
+    )
+  }
+
+  <section class="container-default mt-24 md:mt-32 max-w-[72ch]">
+    <h2 class={h2}>{L.faqHeading}</h2>
+    <div class="mt-8 divide-y divide-[var(--color-concrete)]">
+      {
+        c.faq.map((f) => (
+          <details class="py-4 group">
+            <summary class="cursor-pointer font-semibold list-none flex justify-between gap-6">
+              <span>{f.q}</span>
+              <span class="font-mono text-[var(--color-rust)] group-open:rotate-45 transition-transform">+</span>
+            </summary>
+            <p class="mt-3 text-[var(--color-iron)]">{f.a}</p>
+          </details>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="container-default mt-24 md:mt-32 border-t border-[var(--color-iron)] pt-12">
+    <h2 class={`${h2} max-w-[24ch]`}>{L.ctaHeading}</h2>
+    <p class="mt-4 max-w-[60ch] text-[var(--color-iron)]">{L.ctaLead}</p>
+    <a
+      href={localizedUrl(locale, 'kontakt')}
+      class="inline-block mt-8 bg-[var(--color-ink)] text-[var(--color-paper)] px-6 py-4 text-sm uppercase tracking-widest hover:bg-[var(--color-rust)] transition-colors"
+    >
+      {t(locale, 'cta.brief')}
+    </a>
+
+    <p class="mt-16 font-mono text-xs uppercase tracking-widest text-[var(--color-iron)]">
+      {L.otherCities}
+    </p>
+    <ul class="mt-3 flex flex-wrap gap-x-6 gap-y-2 list-none p-0">
+      {
+        others.map((o) => (
+          <li>
+            <a
+              href={localizedUrl(locale, `${hubPath}/${o.slug}`)}
+              class="hover:text-[var(--color-rust)] underline underline-offset-4"
+            >
+              {o.content[locale].h1}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+
+    <details class="mt-12 text-sm text-[var(--color-iron)]">
+      <summary class="cursor-pointer font-mono text-xs uppercase tracking-widest">
+        {L.sourcesHeading} · {L.checked} {fmtDate}
+      </summary>
+      <p class="mt-3 max-w-[62ch]">{L.sourcesNote}</p>
+      <ul class="mt-3 space-y-1 list-none p-0">
+        {
+          city.sources.map((s) => (
+            <li>
+              <a href={s.url} rel="nofollow noopener" target="_blank" class="underline underline-offset-4 break-all">
+                {s.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </details>
+  </section>
+</BaseLayout>

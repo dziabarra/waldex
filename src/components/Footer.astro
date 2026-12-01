@@ -1,6 +1,7 @@
 ---
 import { t, localizedUrl } from '@i18n/utils';
 import type { Locale } from '@i18n/routes';
+import { CITIES } from '~/data/miasta';
 
 interface Props {
   locale: Locale;
@@ -13,7 +14,7 @@ const year = new Date().getFullYear();
 <footer
   class="container-default border-t border-[var(--color-iron)] mt-24 py-12 text-sm"
 >
-  <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+  <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
     <div>
       <p class="font-display text-lg">{t(locale, 'site.name')}</p>
       <p class="mt-2 text-[var(--color-iron)]">
@@ -29,6 +30,20 @@ const year = new Date().getFullYear();
         <li><a href={localizedUrl(locale, 'uslugi')}>{t(locale, 'nav.services')}</a></li>
         <li><a href={localizedUrl(locale, 'blog')}>{t(locale, 'nav.blog')}</a></li>
         <li><a href={localizedUrl(locale, 'kontakt')}>{t(locale, 'nav.contact')}</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="uppercase tracking-wider text-xs text-[var(--color-iron)] mb-3">
+        {t(locale, 'footer.cities')}
+      </p>
+      <ul class="space-y-2">
+        {CITIES.map((city) => (
+          <li>
+            <a href={localizedUrl(locale, `stoiska-targowe/${city.slug}`)}>
+              {city.content[locale].name}
+            </a>
+          </li>
+        ))}
       </ul>
     </div>
     <div>

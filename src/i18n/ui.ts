@@ -29,6 +29,7 @@ export const UI = {
 
     'footer.company': 'Firma',
     'footer.legal': 'Informacje prawne',
+    'footer.cities': 'Stoiska targowe',
     'footer.privacy': 'Polityka prywatności',
     'footer.cookies': 'Polityka cookies',
     'footer.copyright': '© {year} Strefa Expo. Wszelkie prawa zastrzeżone.',
@@ -107,6 +108,7 @@ export const UI = {
 
     'footer.company': 'Company',
     'footer.legal': 'Legal',
+    'footer.cities': 'Exhibition stands',
     'footer.privacy': 'Privacy policy',
     'footer.cookies': 'Cookie policy',
     'footer.copyright': '© {year} Strefa Expo. All rights reserved.',

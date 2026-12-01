@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import BaseLayout from '@layouts/BaseLayout.astro';
 import { t, localizedUrl } from '@i18n/utils';
+import { CITIES } from '~/data/miasta';
 
 import img1 from '@assets/images/proces/01-projektowanie.jpg';
 import img2 from '@assets/images/proces/02-akceptacja-bryly-a.jpg';
@@ -137,6 +138,30 @@ const steps = [
       </section>
     ))
   }
+
+  <section class="container-default mt-24 md:mt-36 grid grid-cols-1 md:grid-cols-[1fr_2fr] gap-12 md:gap-16 items-start">
+    <h2 class="text-[length:var(--text-h2)] leading-[var(--leading-h2)] font-semibold">
+      Gdzie budujemy
+    </h2>
+    <div>
+      <p class="text-lg max-w-[60ch]">
+        Każde centrum targowe ma własny regulamin zabudowy. Zebraliśmy zasady, terminy i najważniejsze targi dla miast, w których wystawia się najwięcej firm.
+      </p>
+      <ul class="mt-6 grid grid-cols-2 gap-x-6 gap-y-3 list-none p-0">
+        {CITIES.map((city) => (
+          <li class="flex gap-3">
+            <span class="text-[var(--color-rust)] font-mono text-sm">/</span>
+            <a
+              href={localizedUrl(locale, `stoiska-targowe/${city.slug}`)}
+              class="underline underline-offset-4 hover:text-[var(--color-rust)]"
+            >
+              {city.content[locale].h1}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
 
   <section class="container-default mt-24 md:mt-36 border-t border-[var(--color-iron)] pt-12">
     <h2 class="text-[length:var(--text-h2)] leading-[var(--leading-h2)] font-semibold max-w-[24ch]">

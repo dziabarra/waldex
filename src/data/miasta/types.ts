@@ -1,0 +1,67 @@
+/**
+ * Strony miast ("stoiska targowe <miasto>"). Każde miasto ma treść PL i EN
+ * w jednym pliku, a slug jest wspólny dla obu języków (jak canonicalSlug
+ * w kolekcjach), więc /stoiska-targowe/kielce <-> /en/exhibition-stands/kielce.
+ *
+ * Zasada treści: tylko fakty ze źródeł (regulaminy techniczne obiektów,
+ * strony organizatorów). Każdy fakt o obiekcie ma wpis w `sources`.
+ */
+import type { Locale } from '@i18n/routes';
+
+export interface Venue {
+  name: string;
+  address: string;
+  /** Krótkie fakty o obiekcie: powierzchnia, hale, wysokości. */
+  facts: string[];
+}
+
+export interface RuleGroup {
+  title: string;
+  items: string[];
+}
+
+export interface Fair {
+  name: string;
+  /** Miesiąc albo konkretny termin, np. "maj" / "18-21.05.2027". */
+  when: string;
+  /** Opcjonalny link wewnętrzny (ścieżka bez locale), np. do realizacji. */
+  path?: string;
+}
+
+export interface Faq {
+  q: string;
+  a: string;
+}
+
+export interface CityContent {
+  /** Nazwa miasta w danym języku, np. "Warszawa" / "Warsaw". */
+  name: string;
+  /** Fraza z przyimkiem: "w Poznaniu" / "in Poznań". */
+  inCity: string;
+  /** <title>, bez nazwy firmy (dokleja ją szablon). */
+  metaTitle: string;
+  metaDescription: string;
+  h1: string;
+  lead: string;
+  venuesHeading: string;
+  venues: Venue[];
+  rulesHeading: string;
+  rulesLead?: string;
+  rules: RuleGroup[];
+  fairsHeading: string;
+  fairs: Fair[];
+  faq: Faq[];
+}
+
+export interface City {
+  /** Wspólny slug PL/EN, bez polskich znaków. */
+  slug: string;
+  /** Wartość pola `city` w realizacjach, po której szablon dobiera case studies. */
+  realizacjeCity: string;
+  /** Obszar dla schema.org (areaServed). */
+  areaServed: string;
+  sources: { label: string; url: string }[];
+  /** Data sprawdzenia faktów (ISO), pokazywana pod źródłami. */
+  checkedAt: string;
+  content: Record<Locale, CityContent>;
+}

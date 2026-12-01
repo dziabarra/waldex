@@ -1,0 +1,85 @@
+---
+/** Strona zbiorcza /stoiska-targowe: lista miast z linkami. */
+import BaseLayout from '@layouts/BaseLayout.astro';
+import { t, localizedUrl } from '@i18n/utils';
+import type { Locale } from '@i18n/routes';
+import { CITIES } from '~/data/miasta';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+
+const L = {
+  pl: {
+    title: 'Stoiska targowe w Polsce: Poznań, Kielce, Warszawa, Kraków',
+    description:
+      'Projekt i zabudowa stoisk targowych na MTP Poznań, Targach Kielce, Ptak Warsaw Expo, EXPO XXI i EXPO Kraków. Zasady obiektów, terminy i nasze realizacje.',
+    h1: 'Stoiska targowe w największych centrach targowych',
+    lead:
+      'Każde centrum targowe ma własny regulamin: inny termin zgłoszenia projektu, inne wysokości hal i inne zasady wjazdu. Dla każdego miasta zebraliśmy to, co trzeba wiedzieć przed zabudową.',
+    more: 'Zasady, terminy, targi',
+  },
+  en: {
+    title: 'Exhibition stands in Poland: Poznań, Kielce, Warsaw, Kraków',
+    description:
+      'Stand design and build at MTP Poznań, Targi Kielce, Ptak Warsaw Expo, EXPO XXI and EXPO Kraków. Venue rules, deadlines and our projects.',
+    h1: 'Exhibition stands at Poland’s main fairgrounds',
+    lead:
+      'Every fairground has its own regulations: a different design submission deadline, different hall heights and different access rules. For each city we have collected what you need to know before build-up.',
+    more: 'Rules, deadlines, fairs',
+  },
+}[locale];
+---
+
+<BaseLayout
+  locale={locale}
+  title={`${L.title} | ${t(locale, 'site.name')}`}
+  description={L.description}
+  canonicalPath="stoiska-targowe"
+>
+  <section class="container-default pt-12 md:pt-24">
+    <h1
+      class="text-[length:var(--text-h1)] leading-[var(--leading-h1)] font-semibold tracking-tight max-w-[22ch]"
+    >
+      {L.h1}
+    </h1>
+    <p class="mt-6 max-w-[62ch] text-[var(--color-iron)] text-lg">{L.lead}</p>
+  </section>
+
+  <section class="container-default mt-16 md:mt-24">
+    <ul class="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-14 list-none p-0">
+      {
+        CITIES.map((city) => {
+          const c = city.content[locale];
+          return (
+            <li class="border-t border-[var(--color-iron)] pt-6">
+              <a href={localizedUrl(locale, `stoiska-targowe/${city.slug}`)} class="group block">
+                <h2 class="text-[length:var(--text-h2)] leading-[var(--leading-h2)] font-semibold group-hover:text-[var(--color-rust)] transition-colors">
+                  {c.name}
+                </h2>
+                <p class="mt-2 font-mono text-sm text-[var(--color-iron)]">
+                  {c.venues.map((v) => v.name).join(' · ')}
+                </p>
+                <p class="mt-4 text-[var(--color-iron)]">
+                  {c.fairs.slice(0, 4).map((f) => f.name.replace(/ \(.*\)$/, '')).join(', ')}
+                </p>
+                <p class="mt-4 font-mono text-sm uppercase tracking-widest">{L.more} →</p>
+              </a>
+            </li>
+          );
+        })
+      }
+    </ul>
+  </section>
+
+  <section class="container-default mt-24 md:mt-32 border-t border-[var(--color-iron)] pt-12">
+    <a
+      href={localizedUrl(locale, 'kontakt')}
+      class="inline-block bg-[var(--color-ink)] text-[var(--color-paper)] px-6 py-4 text-sm uppercase tracking-widest hover:bg-[var(--color-rust)] transition-colors"
+    >
+      {t(locale, 'cta.brief')}
+    </a>
+  </section>
+</BaseLayout>
