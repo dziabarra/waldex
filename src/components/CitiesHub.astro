@@ -1,5 +1,5 @@
 ---
-/** Strona zbiorcza /stoiska-targowe: lista miast z linkami. */
+/** Strona zbiorcza /stoiska-targowe: lista miast z linkami, osobno Polska i zagranica. */
 import BaseLayout from '@layouts/BaseLayout.astro';
 import { t, localizedUrl } from '@i18n/utils';
 import type { Locale } from '@i18n/routes';
@@ -13,24 +13,35 @@ const { locale } = Astro.props;
 
 const L = {
   pl: {
-    title: 'Stoiska targowe w Polsce: Kielce, Poznań, Warszawa, Kraków',
+    title: 'Stoiska targowe w Polsce i w Niemczech: zasady obiektów i terminy',
     description:
-      'Projekt i zabudowa stoisk targowych na Targach Kielce, MTP Poznań, Ptak Warsaw Expo, EXPO XXI i EXPO Kraków. Zasady obiektów, terminy i nasze realizacje.',
+      'Zabudowa stoisk targowych w Kielcach, Poznaniu, Warszawie i Krakowie oraz w Niemczech: Düsseldorf, Kolonia, Frankfurt. Zasady obiektów, terminy i realizacje.',
     h1: 'Stoiska targowe w największych centrach targowych',
     lead:
       'Każde centrum targowe ma własny regulamin: inny termin zgłoszenia projektu, inne wysokości hal i inne zasady wjazdu. Dla każdego miasta zebraliśmy to, co trzeba wiedzieć przed zabudową.',
     more: 'Zasady, terminy, targi',
+    countries: { PL: 'Polska', DE: 'Niemcy' },
   },
   en: {
-    title: 'Exhibition stands in Poland: Kielce, Poznań, Warsaw, Kraków',
+    title: 'Exhibition stands in Poland and Germany: venue rules and deadlines',
     description:
-      'Stand design and build at Targi Kielce, MTP Poznań, Ptak Warsaw Expo, EXPO XXI and EXPO Kraków. Venue rules, deadlines and our projects.',
-    h1: 'Exhibition stands at Poland’s main fairgrounds',
+      'Stand design and build in Kielce, Poznań, Warsaw and Kraków, and at fairs in Germany: Düsseldorf, Cologne, Frankfurt. Venue rules, deadlines and our projects.',
+    h1: 'Exhibition stands at major fairgrounds in Poland and Germany',
     lead:
       'Every fairground has its own regulations: a different design submission deadline, different hall heights and different access rules. For each city we have collected what you need to know before build-up.',
     more: 'Rules, deadlines, fairs',
+    countries: { PL: 'Poland', DE: 'Germany' },
   },
 }[locale];
+
+/** Kolejność grup: Polska, potem zagranica. Kolejność miast w grupie jak w CITIES. */
+const groups = (['PL', 'DE'] as const)
+  .map((country) => ({
+    country,
+    label: L.countries[country],
+    cities: CITIES.filter((city) => (city.country ?? 'PL') === country),
+  }))
+  .filter((g) => g.cities.length > 0);
 ---
 
 <BaseLayout
@@ -48,31 +59,36 @@ const L = {
     <p class="mt-6 max-w-[62ch] text-[var(--color-iron)] text-lg">{L.lead}</p>
   </section>
 
-  <section class="container-default mt-16 md:mt-24">
-    <ul class="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-14 list-none p-0">
-      {
-        CITIES.map((city) => {
-          const c = city.content[locale];
-          return (
-            <li class="border-t border-[var(--color-iron)] pt-6">
-              <a href={localizedUrl(locale, `stoiska-targowe/${city.slug}`)} class="group block">
-                <h2 class="text-[length:var(--text-h2)] leading-[var(--leading-h2)] font-semibold group-hover:text-[var(--color-rust)] transition-colors">
-                  {c.name}
-                </h2>
-                <p class="mt-2 font-mono text-sm text-[var(--color-iron)]">
-                  {c.venues.map((v) => v.name).join(' · ')}
-                </p>
-                <p class="mt-4 text-[var(--color-iron)]">
-                  {c.fairs.slice(0, 4).map((f) => f.name.replace(/ \(.*\)$/, '')).join(', ')}
-                </p>
-                <p class="mt-4 font-mono text-sm uppercase tracking-widest">{L.more} →</p>
-              </a>
-            </li>
-          );
-        })
-      }
-    </ul>
-  </section>
+  {
+    groups.map((group) => (
+      <section class="container-default mt-16 md:mt-24">
+        <h2 class="font-mono text-xs uppercase tracking-widest text-[var(--color-rust)]">
+          {group.label}
+        </h2>
+        <ul class="mt-8 grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-14 list-none p-0">
+          {group.cities.map((city) => {
+            const c = city.content[locale];
+            return (
+              <li class="border-t border-[var(--color-iron)] pt-6">
+                <a href={localizedUrl(locale, `stoiska-targowe/${city.slug}`)} class="group block">
+                  <h3 class="text-[length:var(--text-h2)] leading-[var(--leading-h2)] font-semibold group-hover:text-[var(--color-rust)] transition-colors">
+                    {c.name}
+                  </h3>
+                  <p class="mt-2 font-mono text-sm text-[var(--color-iron)]">
+                    {c.venues.map((v) => v.name).join(' · ')}
+                  </p>
+                  <p class="mt-4 text-[var(--color-iron)]">
+                    {c.fairs.slice(0, 4).map((f) => f.name.replace(/ \(.*\)$/, '')).join(', ')}
+                  </p>
+                  <p class="mt-4 font-mono text-sm uppercase tracking-widest">{L.more} →</p>
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+      </section>
+    ))
+  }
 
   <section class="container-default mt-24 md:mt-32 border-t border-[var(--color-iron)] pt-12">
     <a

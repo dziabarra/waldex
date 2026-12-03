@@ -56,7 +56,16 @@ export interface CityContent {
 export interface City {
   /** Wspólny slug PL/EN, bez polskich znaków. */
   slug: string;
-  /** Wartość pola `city` w realizacjach, po której szablon dobiera case studies. */
+  /**
+   * Kraj obiektu, domyślnie 'PL'. Miasta spoza Polski dostają na stronie dopisek
+   * przy cenach (widełki są liczone dla targów w Polsce) i osobną grupę na stronie zbiorczej.
+   */
+  country?: 'PL' | 'DE';
+  /**
+   * Wartość pola `city` w realizacjach, po której szablon dobiera case studies.
+   * Szablon porównuje też z `content[locale].name`, bo realizacje zagraniczne
+   * mają miasto w języku wpisu (Kolonia / Cologne).
+   */
   realizacjeCity: string;
   /** Obszar dla schema.org (areaServed). */
   areaServed: string;
