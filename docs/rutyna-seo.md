@@ -44,6 +44,12 @@ Cloudflare buduje z niej podgląd, Jan dostaje link.
 
 ## Wiadomość do Jana
 
+Wysyłka tylko skryptem: zapisz treść do pliku tymczasowego w UTF-8 i uruchom
+`python -I C:\Users\jtrzu\bin\slack-self.py <plik>`. Wiadomość poszła tylko wtedy, gdy skrypt wypisze
+`ok <ts>` i skończy kodem 0; skrypt sam sprawdza, że jest w historii kanału. Każdy inny wynik zgłoś w
+podsumowaniu sesji jako błąd i nie pisz, że powiadomienie wysłano (2.12.2026 rutyna tak napisała, a w Slacku
+nic nie było).
+
 Krótko, bez powitania: tytuł wpisu, fraza i wolumen, link do podglądu wpisu PL i EN, lista twierdzeń do
 sprawdzenia (wszystko, co dotyczy firmy, cen i dat), ewentualne pytania do Waldka. Na końcu: „OK = napisz
 w sesji Claude w Waldex: publikuj seo/<slug>”.
