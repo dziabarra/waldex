@@ -4,7 +4,7 @@ export const kielce: City = {
   slug: 'kielce',
   realizacjeCity: 'Kielce',
   areaServed: 'Kielce',
-  checkedAt: '2026-12-01',
+  checkedAt: '2026-12-03',
   sources: [
     {
       label: 'Targi Kielce: mapa terenu i plan hal (wysokości hal i zabudowy)',
@@ -26,6 +26,7 @@ export const kielce: City = {
       label: 'STOM 2025: informacje dla wystawców (przykładowe godziny montażu, PDF)',
       url: 'https://www.targikielce.pl/storage/file/core_files/2025/2/5/f7e460a20ea53f12045ee898f64e1697/stom-2025-informacje-dla-wystawcow.pdf',
     },
+    { label: 'Targi Kielce: nowa hala (wymiary, wysokość zabudowy, wydarzenia)', url: 'https://www.targikielce.pl/wynajmij-obiekt/nowa-hala' },
     { label: 'Plastpol 2027', url: 'https://www.targikielce.pl/en/plastpol' },
     { label: 'Agrotech 2027', url: 'https://www.targikielce.pl/en/agrotech' },
     { label: 'MSPO 2027', url: 'https://www.targikielce.pl/en/mspo' },
@@ -48,7 +49,7 @@ export const kielce: City = {
           facts: [
             '9 hal wystawienniczych, łącznie 90 000 m² powierzchni wystawienniczej (z terenem otwartym)',
             'Największa hala 5 ma 15 m wysokości, pozostałe od 5,4 do 12,1 m',
-            'Nowa hala jest w budowie: według organizatora odbędą się w niej Agrotech i Plastpol 2027',
+            'Nowa hala działa od listopada 2026: 15 500 m² w parterze i 3 000 m² antresoli, 15 m wysokości, podłoga 100 kN/m²',
           ],
         },
       ],
@@ -70,6 +71,7 @@ export const kielce: City = {
             'Hale 1, 2, 3, 4, 6, 7 i 9: do 5,5 m',
             'Hala 5: do 12 m',
             'Hala 8: do 4,5 m na parterze i 2,5 m na piętrze',
+            'Nowa hala: do 8 m, z podwieszeniami (według strony organizatora)',
           ],
         },
         {
@@ -84,7 +86,7 @@ export const kielce: City = {
         {
           title: 'Podwieszenia i montaż',
           items: [
-            'Podwieszenie pod sufitem (oświetlenie, banery) jest możliwe tylko w halach 5, 6, 7 i 9, po uzgodnieniu z działem technicznym. W halach 1, 2, 3, 4 i 8 nie',
+            'Podwieszenie pod sufitem (oświetlenie, banery) jest możliwe tylko w halach 5, 6, 7, 9 i w nowej hali, po uzgodnieniu z działem technicznym. W halach 1, 2, 3, 4 i 8 nie',
             'Godziny montażu i demontażu ustala osobne zarządzenie dla każdych targów. Na STOM 2025 montaż trwał 7 dni',
             'Wjazd na teren jest płatny, a rozładunek ustala się z kierownikiem hali, zaczynając od stoisk położonych najgłębiej',
           ],
@@ -104,11 +106,11 @@ export const kielce: City = {
         },
         {
           q: 'Jak wysokie może być stoisko w Kielcach?',
-          a: 'W większości hal (1, 2, 3, 4, 6, 7, 9) do 5,5 m. W hali 5 do 12 m, w hali 8 do 4,5 m na parterze. Obowiązuje limit przypisany do konkretnej lokalizacji stoiska, więc sprawdzamy go na planie hali przed projektem.',
+          a: 'W większości hal (1, 2, 3, 4, 6, 7, 9) do 5,5 m. W hali 5 do 12 m, w nowej hali do 8 m, w hali 8 do 4,5 m na parterze. Obowiązuje limit przypisany do konkretnej lokalizacji stoiska, więc sprawdzamy go na planie hali przed projektem.',
         },
         {
           q: 'Czy można podwiesić oświetlenie albo baner pod sufitem hali?',
-          a: 'Tylko w halach 5, 6, 7 i 9, po uzgodnieniu z działem technicznym Targów Kielce. W halach 1, 2, 3, 4 i 8 podwieszeń nie ma, więc oświetlenie i grafikę montujemy na konstrukcji stoiska.',
+          a: 'Tylko w halach 5, 6, 7, 9 i w nowej hali, po uzgodnieniu z działem technicznym Targów Kielce. W halach 1, 2, 3, 4 i 8 podwieszeń nie ma, więc oświetlenie i grafikę montujemy na konstrukcji stoiska.',
         },
         {
           q: 'Ile kosztuje stoisko na Plastpolu?',
@@ -137,7 +139,7 @@ export const kielce: City = {
           facts: [
             '9 exhibition halls, 90,000 m² of exhibition space in total (including outdoor area)',
             'The largest, hall 5, is 15 m high; the others range from 5.4 to 12.1 m',
-            'A new hall is under construction: according to the organiser, Agrotech and Plastpol 2027 will be held there',
+            'A new hall has been open since November 2026: 15,500 m² on the ground floor plus a 3,000 m² mezzanine, 15 m high, floor load 100 kN/m²',
           ],
         },
       ],
@@ -159,6 +161,7 @@ export const kielce: City = {
             'Halls 1, 2, 3, 4, 6, 7 and 9: up to 5.5 m',
             'Hall 5: up to 12 m',
             'Hall 8: up to 4.5 m on the ground floor and 2.5 m on the upper floor',
+            'New hall: up to 8 m, with rigging (according to the organiser’s website)',
           ],
         },
         {
@@ -173,7 +176,7 @@ export const kielce: City = {
         {
           title: 'Rigging and build-up',
           items: [
-            'Ceiling rigging (lighting, banners) is possible only in halls 5, 6, 7 and 9, after agreeing it with the technical team. Not in halls 1, 2, 3, 4 and 8',
+            'Ceiling rigging (lighting, banners) is possible only in halls 5, 6, 7, 9 and the new hall, after agreeing it with the technical team. Not in halls 1, 2, 3, 4 and 8',
             'Build-up and dismantling hours are set separately for each fair. At STOM 2025 build-up lasted 7 days',
             'Vehicle entry is paid, and unloading is scheduled with the hall manager, starting with the stands furthest inside',
           ],
@@ -193,11 +196,11 @@ export const kielce: City = {
         },
         {
           q: 'How tall can a stand be in Kielce?',
-          a: 'In most halls (1, 2, 3, 4, 6, 7, 9) up to 5.5 m. In hall 5 up to 12 m, in hall 8 up to 4.5 m on the ground floor. The limit assigned to your specific stand location applies, so we check it on the hall plan before designing.',
+          a: 'In most halls (1, 2, 3, 4, 6, 7, 9) up to 5.5 m. In hall 5 up to 12 m, in the new hall up to 8 m, in hall 8 up to 4.5 m on the ground floor. The limit assigned to your specific stand location applies, so we check it on the hall plan before designing.',
         },
         {
           q: 'Can lighting or banners be hung from the hall ceiling?',
-          a: 'Only in halls 5, 6, 7 and 9, after agreeing it with the Targi Kielce technical team. Halls 1, 2, 3, 4 and 8 have no rigging, so we mount lighting and graphics on the stand structure.',
+          a: 'Only in halls 5, 6, 7, 9 and the new hall, after agreeing it with the Targi Kielce technical team. Halls 1, 2, 3, 4 and 8 have no rigging, so we mount lighting and graphics on the stand structure.',
         },
         {
           q: 'How much does a stand at Plastpol cost?',
