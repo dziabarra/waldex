@@ -6,7 +6,8 @@ Cloudflare buduje z niej podgląd, Jan dostaje link.
 
 ## Kroki rutyny
 
-1. `git fetch`, przejdź na `main`, `git pull`. Gdy w [seo-kolejka.md](seo-kolejka.md) jest wiersz `[~]`
+1. `git fetch` i osobny worktree od `origin/main` (w folderze Waldex mogą leżeć niezacommitowane zmiany innych
+   sesji, nie pracuj na nich i niczego tam nie przełączaj). Gdy w [seo-kolejka.md](seo-kolejka.md) jest wiersz `[~]`
    albo na originie istnieje gałąź `seo/*` (poza `seo/test-*`), poprzedni szkic czeka na decyzję: wyślij Janowi
    przypomnienie z linkiem do podglądu i zakończ. Najwyżej jeden szkic naraz.
 2. Weź pierwszy wiersz `[ ]` z kolejki. Waldka o nic nie pytamy (decyzja Jana 3.12.2026): gdy temat dotyka tego,
