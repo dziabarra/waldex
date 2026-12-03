@@ -9,11 +9,11 @@ Znaczniki: `[ ]` czeka, `[~]` szkic na gałęzi czeka na OK Jana, `[x]` opubliko
 - [x] opublikowane 3.12.2026, `/blog/targi-kielce-2027-kalendarz` · **Kalendarz Targów Kielce 2027 dla wystawców** · `targi kielce 2027` 50 (wrzesień-październik 210), `targi kielce kalendarz` 590 (marzec 1600) · link do /stoiska-targowe/kielce · daty tylko ze strony targikielce.pl, przy każdej dacie źródło
 - [ ] **Stoisko wyspowe, narożne czy rzędowe: które wybrać** · `stoisko wyspowe` 90 (marzec 210), `stoisko narożne` 20 · ile ścian otwartych, widoczność, cena powierzchni u organizatora, wpływ na koszt zabudowy
 - [ ] **Projekt stoiska targowego: co dostajesz i ile to kosztuje** · `projekt stoiska targowego` 140 (marzec 320), `projektowanie stoisk targowych` 110 · uwaga: częściowo pokrywa się z `projekt-stoiska-od-czego-zaczac`; rozważyć rozbudowę tamtego wpisu zamiast nowego
-- [ ] **Wynajem stoiska targowego czy budowa na własność** · `stoisko targowe wynajem` 90 (marzec 210), `wynajem stoiska targowego` 20 · WYMAGA Waldka: czy wynajmujemy elementy i na jakich zasadach; bez tego tylko ogólne porównanie
+- [ ] **Wynajem stoiska targowego czy budowa na własność** · `stoisko targowe wynajem` 90 (marzec 210), `wynajem stoiska targowego` 20 · ogólne porównanie wynajmu i zakupu, bez słowa o tym, czy i co wynajmujemy
 - [ ] **Ścianka targowa: rodzaje, rozmiary, kiedy wystarczy, a kiedy potrzebna zabudowa** · `ścianka targowa` 140 (260) · intencja częściowo sklepowa (gotowe ścianki pop-up), pisać pod porównanie z zabudową
 - [ ] **Oświetlenie stoiska targowego: co działa i co mówią regulaminy obiektów** · `oświetlenie stoiska targowego` 50 (110) · zasady prądu i podwieszeń z regulaminów w `src/data/miasta/*.ts`
 - [ ] **Jak przygotować stoisko na targi: plan na 12 tygodni** · `jak przygotować stoisko na targi` 40 (70) · terminy zgłoszeń projektu z regulaminów obiektów (14, 10, 21, 30 dni)
-- [ ] **Stoiska targowe w Katowicach (MCK, Expo Silesia)** · `stoiska targowe katowice` 40 (110) · format strony miasta (`src/data/miasta/`), nie wpis; WYMAGA Waldka: czy tam budujemy
+- [-] **Stoiska targowe w Katowicach (MCK, Expo Silesia)** · `stoiska targowe katowice` 40 (110) · odrzucone 3.12.2026: strona miasta obiecuje, że tam budujemy, a Waldka o to nie pytamy
 - [ ] **Targi w Poznaniu 2027: kalendarz MTP dla wystawców** · `targi poznań 2027` 20 (wrzesień-październik 110) · link do /stoiska-targowe/poznan
 - [ ] **Lada targowa na wymiar czy gotowa** · `lada targowa` 170 · intencja głównie sklepowa, niski priorytet
 - [ ] **Stoisko piętrowe: zasady w polskich obiektach** · brak danych o wolumenie · reguły pięter z regulaminów (MTP, EXPO Kraków)

@@ -9,8 +9,8 @@ Cloudflare buduje z niej podgląd, Jan dostaje link.
 1. `git fetch`, przejdź na `main`, `git pull`. Gdy w [seo-kolejka.md](seo-kolejka.md) jest wiersz `[~]`
    albo na originie istnieje gałąź `seo/*` (poza `seo/test-*`), poprzedni szkic czeka na decyzję: wyślij Janowi
    przypomnienie z linkiem do podglądu i zakończ. Najwyżej jeden szkic naraz.
-2. Weź pierwszy wiersz `[ ]` z kolejki. Gdy wiersz ma „WYMAGA Waldka” i w notatce nie ma jeszcze odpowiedzi,
-   pomiń go (zostaw `[ ]`) i weź następny; w wiadomości do Jana napisz, o co trzeba zapytać Waldka.
+2. Weź pierwszy wiersz `[ ]` z kolejki. Waldka o nic nie pytamy (decyzja Jana 3.12.2026): gdy temat dotyka tego,
+   jak pracuje firma, pisz go ogólnie, bez zdań o Strefie Expo poza potwierdzonymi faktami z zasad niżej.
 3. Sprawdź frazy w DataForSEO (`/v3/keywords_data/google_ads/search_volume/live`, location_code 2616, pl,
    wszystkie frazy w jednym zapytaniu) i top 10 Google (`/v3/serp/google/organic/live/advanced`). Zanotuj, co
    rankuje i czego tamtym stronom brakuje.
@@ -51,7 +51,7 @@ podsumowaniu sesji jako błąd i nie pisz, że powiadomienie wysłano (2.12.2026
 nic nie było).
 
 Krótko, bez powitania: tytuł wpisu, fraza i wolumen, link do podglądu wpisu PL i EN, lista twierdzeń do
-sprawdzenia (wszystko, co dotyczy firmy, cen i dat), ewentualne pytania do Waldka. Na końcu: „OK = napisz
+sprawdzenia (wszystko, co dotyczy firmy, cen i dat). Bez pytań do Waldka. Na końcu: „OK = napisz
 w sesji Claude w Waldex: publikuj seo/<slug>”.
 
 ## Publikacja po OK Jana (robi sesja, w której Jan to napisze)
