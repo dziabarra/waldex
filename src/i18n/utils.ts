@@ -1,6 +1,7 @@
 import { getRelativeLocaleUrl } from 'astro:i18n';
 import { UI, type UIKey } from './ui';
 import { ROUTE_MAP, type Locale, DEFAULT_LOCALE, LOCALES } from './routes';
+import { CITIES } from '~/data/miasta';
 
 /**
  * Translate a UI string. Falls back to PL if missing in target locale.
@@ -39,6 +40,20 @@ export function translateSlug(
   return map[slug] ?? slug;
 }
 
+/** Polski segment strony zbiorczej miast; strony miast leżą pod nim. */
+const CITY_HUB = 'stoiska-targowe';
+
+/**
+ * Translate a city page slug between locales. Cities with `enSlug` have their
+ * own EN slug (kolonia <-> cologne); the rest share one slug.
+ */
+function translateCitySlug(slug: string, fromLocale: Locale, toLocale: Locale): string {
+  if (fromLocale === toLocale) return slug;
+  const city = CITIES.find((c) => (fromLocale === 'en' ? (c.enSlug ?? c.slug) : c.slug) === slug);
+  if (!city) return slug;
+  return toLocale === 'en' ? (city.enSlug ?? city.slug) : city.slug;
+}
+
 /**
  * Build a localized URL for a given path (without leading slash).
  *
@@ -53,6 +68,9 @@ export function localizedUrl(locale: Locale, path: string = ''): string {
   if (!cleaned) return getRelativeLocaleUrl(locale, '');
   const [first, ...rest] = cleaned.split('/');
   const translatedFirst = translateSlug(first, DEFAULT_LOCALE, locale);
+  if (first === CITY_HUB && rest.length === 1) {
+    rest[0] = translateCitySlug(rest[0], DEFAULT_LOCALE, locale);
+  }
   const newPath = [translatedFirst, ...rest].join('/');
   return getRelativeLocaleUrl(locale, newPath);
 }
@@ -79,6 +97,10 @@ export function getAlternateUrl(
 
   const [first, ...rest] = stripped.split('/');
   const translated = translateSlug(first, currentLocale, otherLocale);
+  const plFirst = currentLocale === DEFAULT_LOCALE ? first : translated;
+  if (plFirst === CITY_HUB && rest.length === 1) {
+    rest[0] = translateCitySlug(rest[0], currentLocale, otherLocale);
+  }
   return getRelativeLocaleUrl(otherLocale, [translated, ...rest].join('/'));
 }
 

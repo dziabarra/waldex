@@ -2,6 +2,7 @@ import type { City } from './types';
 
 export const kolonia: City = {
   slug: 'kolonia',
+  enSlug: 'cologne',
   country: 'DE',
   realizacjeCity: 'Kolonia',
   areaServed: 'Köln',

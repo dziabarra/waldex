@@ -3,7 +3,7 @@ import CityPage from '@components/CityPage.astro';
 import { CITIES } from '~/data/miasta';
 
 export function getStaticPaths() {
-  return CITIES.map((city) => ({ params: { city: city.slug }, props: { city } }));
+  return CITIES.map((city) => ({ params: { city: city.enSlug ?? city.slug }, props: { city } }));
 }
 
 const { city } = Astro.props;

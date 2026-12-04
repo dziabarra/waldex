@@ -2,6 +2,9 @@
  * Strony miast ("stoiska targowe <miasto>"). Każde miasto ma treść PL i EN
  * w jednym pliku, a slug jest wspólny dla obu języków (jak canonicalSlug
  * w kolekcjach), więc /stoiska-targowe/kielce <-> /en/exhibition-stands/kielce.
+ * Wyjątek: miasto z `enSlug` ma po angielsku własny adres
+ * (/stoiska-targowe/kolonia <-> /en/exhibition-stands/cologne). Linki tłumaczy
+ * localizedUrl, więc w szablonach zawsze podawaj polski slug.
  *
  * Zasada treści: tylko fakty ze źródeł (regulaminy techniczne obiektów,
  * strony organizatorów). Każdy fakt o obiekcie ma wpis w `sources`.
@@ -56,6 +59,8 @@ export interface CityContent {
 export interface City {
   /** Wspólny slug PL/EN, bez polskich znaków. */
   slug: string;
+  /** Slug strony EN, gdy angielska nazwa miasta jest inna (Kolonia -> cologne). */
+  enSlug?: string;
   /**
    * Kraj obiektu, domyślnie 'PL'. Miasta spoza Polski dostają na stronie dopisek
    * przy cenach (widełki są liczone dla targów w Polsce) i osobną grupę na stronie zbiorczej.
