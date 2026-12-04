@@ -15,7 +15,7 @@ const fmt = new Intl.DateTimeFormat('pl-PL', { dateStyle: 'long' });
 
 <BaseLayout
   locale={locale}
-  title={`${t(locale, 'nav.blog')} — ${t(locale, 'site.name')}`}
+  title={`${t(locale, 'nav.blog')} | ${t(locale, 'site.name')}`}
   description="Praktyczne artykuły o projektowaniu, budowie i logistyce stoisk targowych."
   canonicalPath="blog"
 >
@@ -27,14 +27,14 @@ const fmt = new Intl.DateTimeFormat('pl-PL', { dateStyle: 'long' });
     </h1>
     <p class="mt-6 max-w-[60ch] text-[var(--color-iron)] text-lg">
       Praktyczne artykuły o projektowaniu, budowie i logistyce stoisk targowych.
-      Bez marketingowego lukru — z konkretnymi liczbami.
+      Bez marketingowego lukru, z konkretnymi liczbami.
     </p>
   </section>
 
   <section class="container-default mt-16 md:mt-24">
     {
       sorted.length === 0 ? (
-        <p class="text-[var(--color-iron)]">Wkrótce — pierwsze posty wkrótce.</p>
+        <p class="text-[var(--color-iron)]">Pierwsze posty wkrótce.</p>
       ) : (
         <ul class="divide-y divide-[var(--color-iron)] list-none p-0">
           {sorted.map((post) => (

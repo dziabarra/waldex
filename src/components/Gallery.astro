@@ -21,7 +21,7 @@ const { images, alt, idPrefix = 'img' } = Astro.props;
             <a href={`#${id}`} class="block aspect-[4/3] overflow-hidden bg-[var(--color-graphite)]">
               <Image
                 src={image}
-                alt={`${alt} — ${idx + 1}`}
+                alt={`${alt} (${idx + 1})`}
                 widths={[400, 800, 1200]}
                 sizes="(min-width: 768px) 50vw, 100vw"
                 class="w-full h-full object-cover"
@@ -32,7 +32,7 @@ const { images, alt, idPrefix = 'img' } = Astro.props;
               <a href="#_" class="lightbox-close" aria-label="Close lightbox">
                 <Image
                   src={image}
-                  alt={`${alt} — ${idx + 1}`}
+                  alt={`${alt} (${idx + 1})`}
                   widths={[800, 1280, 1920]}
                   sizes="100vw"
                   class="lightbox-image"

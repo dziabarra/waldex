@@ -5,7 +5,7 @@
  * Loads vanilla-cookieconsent v3 on idle. When the user accepts/rejects analytics,
  * we emit gtag('consent', 'update', ...) so GA4 (loaded via GTM in BaseHead)
  * starts/stops collecting. Defaults are set to "denied" in BaseHead before GTM
- * fires, so this only ever upgrades consent — never downgrades a denied state
+ * fires, so this only ever upgrades consent, never downgrades a denied state
  * to granted without explicit user action.
  */
 import type { Locale } from '@i18n/routes';
@@ -75,7 +75,7 @@ const { locale } = Astro.props;
               {
                 title: 'Niezbędne',
                 description:
-                  'Niezbędne do działania strony — np. zapamiętanie Twojego wyboru z tego okna.',
+                  'Niezbędne do działania strony, np. zapamiętanie Twojego wyboru z tego okna.',
                 linkedCategory: 'necessary',
               },
               {
@@ -106,7 +106,7 @@ const { locale } = Astro.props;
               {
                 title: 'Necessary',
                 description:
-                  'Required for the site to work — e.g. remembering your choice from this dialog.',
+                  'Required for the site to work, e.g. remembering your choice from this dialog.',
                 linkedCategory: 'necessary',
               },
               {
@@ -124,7 +124,7 @@ const { locale } = Astro.props;
     onChange: () => syncGtagConsent(),
   });
 
-  // Footer "cookie settings" link target — call this from a button.
+  // Footer "cookie settings" link target: call this from a button.
   (window as unknown as { showCookiePreferences?: () => void }).showCookiePreferences =
     () => CookieConsent.showPreferences();
 </script>

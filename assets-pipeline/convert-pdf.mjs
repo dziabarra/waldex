@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Convert a PDF file to one PNG per page.
- * Used once for Master Colors plan hali — keeps page count in sync with input
+ * Used once for Master Colors plan hali, keeps page count in sync with input
  * so re-runs are idempotent.
  *
  * Usage: node assets-pipeline/convert-pdf.mjs <input.pdf> <output-prefix>
@@ -27,6 +27,6 @@ for await (const image of document) {
   i++;
   const out = `${outputPrefix}-${String(i).padStart(2, '0')}.png`;
   await writeFile(out, image);
-  console.log(`  ${basename(out)} — ${(image.length / 1024).toFixed(0)} KB`);
+  console.log(`  ${basename(out)}: ${(image.length / 1024).toFixed(0)} KB`);
 }
 console.log(`Done. ${i} page(s) extracted.`);

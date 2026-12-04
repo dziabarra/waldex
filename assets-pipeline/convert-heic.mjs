@@ -1,14 +1,14 @@
 #!/usr/bin/env node
 /**
  * Convert HEIC source files to web-friendly formats.
- * Uses `heic-convert` (pure JS) — works on Windows where libheif is unavailable.
+ * Uses `heic-convert` (pure JS), works on Windows where libheif is unavailable.
  *
  * Usage:
  *   node assets-pipeline/convert-heic.mjs                   # converts all *.heic in `zdjecia/`
  *   node assets-pipeline/convert-heic.mjs <input> <outDir>  # explicit
  *
  * Output: <outDir>/<basename>.webp (q=82) + <outDir>/<basename>.jpg (q=90, master).
- * Idempotent — skips files whose .webp output already exists.
+ * Idempotent: skips files whose .webp output already exists.
  */
 import { readFile, writeFile, mkdir, readdir, stat } from 'node:fs/promises';
 import { existsSync } from 'node:fs';

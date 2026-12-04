@@ -1,7 +1,7 @@
 /**
  * PL ↔ EN slug map for non-content routes.
  * Content routes (realizacje/[slug], blog/[slug]) use `canonicalSlug` from
- * frontmatter to pair locales — see src/i18n/utils.ts.
+ * frontmatter to pair locales, see src/i18n/utils.ts.
  *
  * Add new pages here whenever a route gets added under src/pages/ AND src/pages/en/.
  */

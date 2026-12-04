@@ -21,7 +21,7 @@ const fmt = new Intl.DateTimeFormat('pl-PL', { dateStyle: 'long' });
 
 <BaseLayout
   locale={locale}
-  title={`${entry.data.title} — ${t(locale, 'nav.blog')}`}
+  title={`${entry.data.title} | ${t(locale, 'nav.blog')}`}
   description={entry.data.description}
   canonicalPath={`blog/${entry.data.canonicalSlug}`}
 >

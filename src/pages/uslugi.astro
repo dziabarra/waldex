@@ -31,7 +31,7 @@ const steps = [
   {
     n: 2,
     title: 'Produkcja',
-    lead: 'Wszystko we własnej hali — bez podwykonawców na krytyczne elementy.',
+    lead: 'Wszystko we własnej hali, bez podwykonawców na krytyczne elementy.',
     bullets: [
       'CNC + laser do precyzyjnego cięcia paneli',
       'Druk wielkoformatowy UV na sztywnych podłożach',
@@ -45,7 +45,7 @@ const steps = [
     title: 'Transport',
     lead: 'Logistyka pod targi w Polsce i UE. Pełna odpowiedzialność za czas dostawy.',
     bullets: [
-      'Pakowanie modułowe — chronimy każdy element przed transportem',
+      'Pakowanie modułowe: chronimy każdy element przed transportem',
       'Własny transport krajowy, sprawdzony partner UE',
       'Slot na hali targowej skoordynowany bezpośrednio z organizatorem',
     ],
@@ -65,10 +65,10 @@ const steps = [
   {
     n: 5,
     title: 'Demontaż',
-    lead: 'Po targach — szybki demontaż i magazynowanie elementów wielokrotnego użytku.',
+    lead: 'Po targach szybki demontaż i magazynowanie elementów wielokrotnego użytku.',
     bullets: [
       'Demontaż w dniu zakończenia targów lub kolejny dzień rano',
-      'Magazyn własny — przechowanie elementów modułowych do następnej edycji',
+      'Magazyn własny: przechowanie elementów modułowych do następnej edycji',
       'Audyt zużycia: lista elementów do regeneracji przed kolejnym wykorzystaniem',
     ],
     images: [],
@@ -78,7 +78,7 @@ const steps = [
 
 <BaseLayout
   locale={locale}
-  title={`${t(locale, 'nav.services')} — ${t(locale, 'site.name')}`}
+  title={`${t(locale, 'nav.services')} | ${t(locale, 'site.name')}`}
   description="Pełen cykl realizacji stoiska targowego: projekt, produkcja, transport, montaż, demontaż. Jeden zespół, jedna odpowiedzialność."
   canonicalPath="uslugi"
 >
@@ -89,7 +89,7 @@ const steps = [
       {t(locale, 'nav.services')}
     </h1>
     <p class="mt-6 max-w-[60ch] text-[var(--color-iron)] text-lg">
-      Robimy pełen cykl realizacji stoiska targowego — od pierwszej rozmowy z
+      Robimy pełen cykl realizacji stoiska targowego, od pierwszej rozmowy z
       klientem po demontaż po targach. Jeden zespół, jedna odpowiedzialność za
       terminy i jakość wykonania.
     </p>
@@ -125,7 +125,7 @@ const steps = [
               {step.images.map((img, idx) => (
                 <Image
                   src={img}
-                  alt={`${step.title} — ${idx + 1}`}
+                  alt={`${step.title} (${idx + 1})`}
                   widths={[300, 600]}
                   sizes="(min-width: 768px) 33vw, 50vw"
                   class="aspect-[4/3] object-cover w-full bg-[var(--color-graphite)]"
@@ -165,7 +165,7 @@ const steps = [
 
   <section class="container-default mt-24 md:mt-36 border-t border-[var(--color-iron)] pt-12">
     <h2 class="text-[length:var(--text-h2)] leading-[var(--leading-h2)] font-semibold max-w-[24ch]">
-      Wyślij brief — wstępna wycena w 1 dzień roboczy.
+      Wyślij brief. Wstępna wycena w 1 dzień roboczy.
     </h2>
     <a
       href={localizedUrl(locale, 'kontakt')}

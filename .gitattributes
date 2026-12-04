@@ -1,4 +1,4 @@
-# Force LF line endings — Cloudflare Pages builds on Linux, dev is Windows.
+# Force LF line endings: Cloudflare Pages builds on Linux, dev is Windows.
 * text=auto eol=lf
 
 # Binary

@@ -4,7 +4,7 @@ import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 
-// Site URL — used by sitemap, rss, canonical tags, og:url, hreflang.
+// Site URL, used by sitemap, rss, canonical tags, og:url, hreflang.
 // Override via PUBLIC_SITE_URL env var if needed. Default: production custom domain.
 // Until DNS propagation completes, the site is also reachable at the workers.dev
 // alias, but canonical tags here point search engines to the final URL.

@@ -25,7 +25,7 @@ const site = Astro.site?.toString().replace(/\/$/, '') ?? '';
 const canonical = new URL(Astro.url.pathname, Astro.site).toString();
 const hreflangs = getHreflangAlternates(canonicalPath);
 
-// GTM container ID — pulled from build env. Empty during dev = no GTM injection.
+// GTM container ID, pulled from build env. Empty during dev = no GTM injection.
 const GTM_ID = import.meta.env.PUBLIC_GTM_ID ?? '';
 ---
 
@@ -65,7 +65,7 @@ const GTM_ID = import.meta.env.PUBLIC_GTM_ID ?? '';
 <!-- Favicon -->
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
-<!-- Google Consent Mode v2 — defaults to denied; cookie banner updates after consent.
+<!-- Google Consent Mode v2: defaults to denied; cookie banner updates after consent.
      Loaded BEFORE GTM so the consent state is set before any tag fires. -->
 <script is:inline>
   window.dataLayer = window.dataLayer || [];

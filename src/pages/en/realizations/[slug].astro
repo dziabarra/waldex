@@ -24,7 +24,7 @@ const clientLabel = data.clientPublic ? data.client : 'Private client';
 
 <BaseLayout
   locale={locale}
-  title={`${data.title} — ${t(locale, 'site.name')}`}
+  title={`${data.title} | ${t(locale, 'site.name')}`}
   description={data.excerpt}
   canonicalPath={`realizacje/${data.canonicalSlug}`}
 >
@@ -108,7 +108,7 @@ const clientLabel = data.clientPublic ? data.client : 'Private client';
 
     <section class="container-default mt-24 md:mt-36 border-t border-[var(--color-iron)] pt-12">
       <h2 class="text-[length:var(--text-h2)] leading-[var(--leading-h2)] font-semibold max-w-[20ch]">
-        Your brief — preliminary quote in 1 business day.
+        Your brief, preliminary quote in 1 business day.
       </h2>
       <a
         href={localizedUrl(locale, 'kontakt')}

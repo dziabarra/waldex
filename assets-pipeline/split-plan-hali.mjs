@@ -29,7 +29,7 @@ async function cropAndSave(top, height, name, captionLabel) {
     .jpeg({ quality: 88 })
     .toFile(out);
   const o = await sharp(out).metadata();
-  console.log(`  ${name} — ${o.width}×${o.height} (${captionLabel})`);
+  console.log(`  ${name}: ${o.width}×${o.height} (${captionLabel})`);
 }
 
 await cropAndSave(0, halfH, '00a-plan-hali-modul-2760x4000.jpg', 'moduł 2,76×2,76×4 m, branding EAS');

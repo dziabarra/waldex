@@ -31,7 +31,7 @@ const steps = [
   {
     n: 2,
     title: 'Manufacturing',
-    lead: 'Everything in our own facility — no subcontractors on critical elements.',
+    lead: 'Everything in our own facility, no subcontractors on critical elements.',
     bullets: [
       'CNC + laser for precise panel cutting',
       'Large-format UV printing on rigid substrates',
@@ -45,7 +45,7 @@ const steps = [
     title: 'Transport',
     lead: 'Logistics for fairs across Poland and the EU. Full accountability on delivery time.',
     bullets: [
-      'Modular packing — every element protected for transport',
+      'Modular packing: every element protected for transport',
       'Own domestic transport, vetted EU partner',
       'Hall slot coordinated directly with the organizer',
     ],
@@ -65,10 +65,10 @@ const steps = [
   {
     n: 5,
     title: 'Dismantling',
-    lead: 'After the fair — fast dismantling and warehousing of reusable elements.',
+    lead: 'After the fair: fast dismantling and warehousing of reusable elements.',
     bullets: [
       'Dismantle on the closing day or the next morning',
-      'Own warehouse — modular elements stored for the next edition',
+      'Own warehouse: modular elements stored for the next edition',
       'Wear audit: list of elements to refurbish before next use',
     ],
     images: [],
@@ -78,7 +78,7 @@ const steps = [
 
 <BaseLayout
   locale={locale}
-  title={`${t(locale, 'nav.services')} — ${t(locale, 'site.name')}`}
+  title={`${t(locale, 'nav.services')} | ${t(locale, 'site.name')}`}
   description="Full trade fair stand cycle: design, manufacturing, transport, installation, dismantling. One team, one accountability."
   canonicalPath="uslugi"
 >
@@ -89,7 +89,7 @@ const steps = [
       {t(locale, 'nav.services')}
     </h1>
     <p class="mt-6 max-w-[60ch] text-[var(--color-iron)] text-lg">
-      We deliver the full trade fair stand cycle — from the first conversation
+      We deliver the full trade fair stand cycle, from the first conversation
       with the client through to dismantling after the fair. One team, one
       accountability for deadlines and execution quality.
     </p>
@@ -125,7 +125,7 @@ const steps = [
               {step.images.map((img, idx) => (
                 <Image
                   src={img}
-                  alt={`${step.title} — ${idx + 1}`}
+                  alt={`${step.title} (${idx + 1})`}
                   widths={[300, 600]}
                   sizes="(min-width: 768px) 33vw, 50vw"
                   class="aspect-[4/3] object-cover w-full bg-[var(--color-graphite)]"
@@ -165,7 +165,7 @@ const steps = [
 
   <section class="container-default mt-24 md:mt-36 border-t border-[var(--color-iron)] pt-12">
     <h2 class="text-[length:var(--text-h2)] leading-[var(--leading-h2)] font-semibold max-w-[24ch]">
-      Send a brief — preliminary quote in 1 business day.
+      Send a brief. Preliminary quote in 1 business day.
     </h2>
     <a
       href={localizedUrl(locale, 'kontakt')}

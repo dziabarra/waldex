@@ -15,7 +15,7 @@ const fmt = new Intl.DateTimeFormat('en-GB', { dateStyle: 'long' });
 
 <BaseLayout
   locale={locale}
-  title={`${t(locale, 'nav.blog')} — ${t(locale, 'site.name')}`}
+  title={`${t(locale, 'nav.blog')} | ${t(locale, 'site.name')}`}
   description="Practical articles about designing, building, and shipping trade fair stands."
   canonicalPath="blog"
 >
@@ -27,14 +27,14 @@ const fmt = new Intl.DateTimeFormat('en-GB', { dateStyle: 'long' });
     </h1>
     <p class="mt-6 max-w-[60ch] text-[var(--color-iron)] text-lg">
       Practical articles about designing, building, and shipping trade fair
-      stands. No marketing fluff — concrete numbers.
+      stands. No marketing fluff, just concrete numbers.
     </p>
   </section>
 
   <section class="container-default mt-16 md:mt-24">
     {
       sorted.length === 0 ? (
-        <p class="text-[var(--color-iron)]">Coming soon — first posts shortly.</p>
+        <p class="text-[var(--color-iron)]">Coming soon: first posts shortly.</p>
       ) : (
         <ul class="divide-y divide-[var(--color-iron)] list-none p-0">
           {sorted.map((post) => (

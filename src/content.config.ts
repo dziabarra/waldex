@@ -5,7 +5,7 @@ const localeEnum = z.enum(['pl', 'en']);
 const slugRegex = /^[a-z0-9](?:[a-z0-9-]*[a-z0-9])?$/;
 
 /**
- * Realizacje — case studies for trade fair stands.
+ * Realizacje: case studies for trade fair stands.
  * One file per case study, colocated under src/content/realizacje/<locale>/<slug>/index.mdx
  * with images in the same folder (Astro <Image> resolves relative paths).
  *
@@ -21,7 +21,7 @@ const realizacje = defineCollection({
       locale: localeEnum,
       title: z.string().min(3).max(120),
       client: z.string().min(1).max(120),
-      // Public flag — set false if we don't have written consent to name the client
+      // Public flag: set false if we don't have written consent to name the client
       clientPublic: z.boolean().default(true),
       fair: z.string().min(1).max(160),
       year: z.number().int().min(2010).max(2035),
@@ -41,7 +41,7 @@ const realizacje = defineCollection({
 });
 
 /**
- * Blog — MDX posts for SEO.
+ * Blog: MDX posts for SEO.
  * One file per post under src/content/blog/<locale>/<slug>.mdx
  */
 const blog = defineCollection({
