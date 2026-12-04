@@ -1,79 +1,163 @@
 ---
+/**
+ * Stopka z danymi firmy. Bez nazwiska właściciela (decyzja Waldka, 3.12.2026).
+ * Lista miast bierze się z `CITIES`, więc nowe miasto pojawia się tu samo.
+ */
 import { t, localizedUrl } from '@i18n/utils';
 import type { Locale } from '@i18n/routes';
 import { CITIES } from '~/data/miasta';
+import { CONTACT_EMAIL, NIP, PHONE_DISPLAY, PHONE_TEL } from '~/data/kontakt';
 
 interface Props {
   locale: Locale;
+  /** Bez odstępu nad stopką: gdy strona kończy się ciemną sekcją (strona główna). */
+  flush?: boolean;
 }
 
-const { locale } = Astro.props;
+const { locale, flush = false } = Astro.props;
 const year = new Date().getFullYear();
 ---
 
-<footer
-  class="container-default border-t border-[var(--color-iron)] mt-24 py-12 text-sm"
->
-  <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
-    <div>
-      <p class="font-display text-lg">{t(locale, 'site.name')}</p>
-      <p class="mt-2 text-[var(--color-iron)]">
-        {t(locale, 'site.tagline')}
-      </p>
-    </div>
-    <div>
-      <p class="uppercase tracking-wider text-xs text-[var(--color-iron)] mb-3">
-        {t(locale, 'footer.company')}
-      </p>
-      <ul class="space-y-2">
-        <li><a href={localizedUrl(locale, 'realizacje')}>{t(locale, 'nav.realizations')}</a></li>
-        <li><a href={localizedUrl(locale, 'uslugi')}>{t(locale, 'nav.services')}</a></li>
-        <li><a href={localizedUrl(locale, 'blog')}>{t(locale, 'nav.blog')}</a></li>
-        <li><a href={localizedUrl(locale, 'kontakt')}>{t(locale, 'nav.contact')}</a></li>
-      </ul>
-    </div>
-    <div>
-      <p class="uppercase tracking-wider text-xs text-[var(--color-iron)] mb-3">
-        {t(locale, 'footer.cities')}
-      </p>
-      <ul class="space-y-2">
-        {CITIES.map((city) => (
+<footer class:list={['site-footer', { flush }]}>
+  <div class="container-default">
+    <div class="cols">
+      <div>
+        <a class="brand" href={localizedUrl(locale, '')}>STREFA EXPO</a>
+        <ul class="facts">
+          <li>NIP {NIP}</li>
+          <li><a href={`tel:${PHONE_TEL}`}>{PHONE_DISPLAY}</a></li>
+          <li><a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="title label-mono">{t(locale, 'footer.company')}</p>
+        <ul>
+          <li><a href={localizedUrl(locale, 'realizacje')}>{t(locale, 'nav.realizations')}</a></li>
+          <li><a href={localizedUrl(locale, 'uslugi')}>{t(locale, 'nav.services')}</a></li>
+          <li><a href={localizedUrl(locale, 'blog')}>{t(locale, 'nav.blog')}</a></li>
+          <li><a href={localizedUrl(locale, 'kontakt')}>{t(locale, 'nav.contact')}</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="title label-mono">{t(locale, 'footer.cities')}</p>
+        <ul>
+          {
+            CITIES.map((city) => (
+              <li>
+                <a href={localizedUrl(locale, `stoiska-targowe/${city.slug}`)}>
+                  {city.content[locale].name}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+      <div>
+        <p class="title label-mono">{t(locale, 'footer.legal')}</p>
+        <ul>
           <li>
-            <a href={localizedUrl(locale, `stoiska-targowe/${city.slug}`)}>
-              {city.content[locale].name}
-            </a>
+            <a href={localizedUrl(locale, 'polityka-prywatnosci')}>{t(locale, 'footer.privacy')}</a>
           </li>
-        ))}
-      </ul>
+          <li><a href={localizedUrl(locale, 'cookies')}>{t(locale, 'footer.cookies')}</a></li>
+          <li>
+            <button
+              type="button"
+              onclick="window.showCookiePreferences && window.showCookiePreferences()"
+            >
+              {t(locale, 'footer.cookie_settings')}
+            </button>
+          </li>
+        </ul>
+      </div>
     </div>
-    <div>
-      <p class="uppercase tracking-wider text-xs text-[var(--color-iron)] mb-3">
-        {t(locale, 'footer.legal')}
-      </p>
-      <ul class="space-y-2">
-        <li>
-          <a href={localizedUrl(locale, 'polityka-prywatnosci')}>
-            {t(locale, 'footer.privacy')}
-          </a>
-        </li>
-        <li>
-          <a href={localizedUrl(locale, 'cookies')}>
-            {t(locale, 'footer.cookies')}
-          </a>
-        </li>
-        <li>
-          <button
-            type="button"
-            onclick="window.showCookiePreferences && window.showCookiePreferences()"
-            class="text-left underline-offset-4 hover:underline cursor-pointer bg-transparent p-0 border-0 font-inherit text-inherit"
-          >
-            {locale === 'pl' ? 'Ustawienia cookies' : 'Cookie preferences'}
-          </button>
-        </li>
-      </ul>
-    </div>
+    <p class="legal">{t(locale, 'footer.copyright', { year })}</p>
   </div>
-  <p class="mt-12 text-[var(--color-iron)]">
-    {t(locale, 'footer.copyright', { year })}
-  </p>
 </footer>
+
+<style>
+  .site-footer {
+    --focus-ring: var(--color-rust-soft);
+    margin-top: var(--space-24);
+    padding-block: 48px 28px;
+    background: var(--color-ink-deep);
+    color: rgb(255 255 255 / 0.78);
+    font-size: 0.95rem;
+  }
+  .site-footer.flush {
+    margin-top: 0;
+  }
+  .cols {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr 1fr;
+    gap: 32px;
+  }
+  .brand {
+    position: relative;
+    display: inline-block;
+    padding-bottom: 4px;
+    font: 600 1.25rem/1 var(--font-body);
+    letter-spacing: 0.01em;
+    color: #fff;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .brand::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 27px;
+    height: 3px;
+    background: var(--color-rust);
+  }
+  ul {
+    display: grid;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .facts {
+    margin-top: 18px;
+  }
+  .title {
+    margin-bottom: 12px;
+    color: rgb(255 255 255 / 0.55);
+  }
+  a,
+  button {
+    color: inherit;
+    text-decoration: none;
+  }
+  button {
+    padding: 0;
+    background: none;
+    border: 0;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+  }
+  ul a:hover,
+  button:hover {
+    color: #fff;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .legal {
+    margin-top: 36px;
+    padding-top: 18px;
+    border-top: 1px solid var(--color-line-on-ink);
+    color: rgb(255 255 255 / 0.55);
+    font-size: 0.86rem;
+  }
+  @media (max-width: 899px) {
+    .cols {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  @media (max-width: 419px) {
+    .cols {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

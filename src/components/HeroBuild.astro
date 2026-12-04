@@ -1,0 +1,795 @@
+---
+/**
+ * Scena otwierająca stronę główną: rzut hali i model 3D stoiska z brył w CSS,
+ * przypięty przy przewijaniu. Stoisko składa się w czterech krokach i przechodzi
+ * w zdjęcie prawdziwej realizacji.
+ *
+ * Style są globalne (pod `.hero-build`), bo ścianki modelu tworzy skrypt i style
+ * z zakresem komponentu by ich nie objęły. Skrypt jest wklejony w stronę
+ * (`is:inline`), żeby ustawić scenę przed pierwszym rysowaniem: bez tego strona
+ * skakałaby przy zmianie wysokości sekcji.
+ *
+ * Pułapka: element z `transform-style: preserve-3d` nie może mieć `opacity`,
+ * `filter`, `mask` ani `overflow`, bo spłaszcza scenę. Przezroczystość ustawiamy
+ * tylko na ściankach.
+ */
+import { Image } from 'astro:assets';
+import { localizedUrl, t } from '@i18n/utils';
+import type { Locale } from '@i18n/routes';
+import { HOME } from '~/data/home';
+import shotImage from '@assets/images/home/mc-2026-front.webp';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const copy = HOME[locale];
+const hero = copy.hero;
+---
+
+<section
+  class="hero-build"
+  aria-label={hero.aria}
+  data-brand-a={hero.brand[0]}
+  data-brand-b={hero.brand[1]}
+>
+  <div class="stage">
+    <div class="scene" aria-hidden="true">
+      <div class="world">
+        <div class="plan-ink">
+          <svg viewBox="0 0 1040 800" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <pattern
+                id="hero-hatch"
+                width="10"
+                height="10"
+                patternUnits="userSpaceOnUse"
+                patternTransform="rotate(45)"
+              >
+                <line x1="0" y1="0" x2="0" y2="10" stroke="rgba(255,255,255,.1)" stroke-width="1"></line>
+              </pattern>
+            </defs>
+            <g fill="url(#hero-hatch)" stroke="rgba(255,255,255,.24)" stroke-width="1">
+              <rect x="40" y="240" width="160" height="320"></rect>
+              <rect x="840" y="240" width="160" height="320"></rect>
+              <rect x="320" y="40" width="400" height="80"></rect>
+              <rect x="320" y="680" width="400" height="80"></rect>
+              <rect x="40" y="40" width="160" height="80"></rect>
+              <rect x="840" y="40" width="160" height="80"></rect>
+              <rect x="40" y="680" width="160" height="80"></rect>
+              <rect x="840" y="680" width="160" height="80"></rect>
+            </g>
+            <g font-size="13" text-anchor="middle">
+              <text x="120" y="404">C-10</text>
+              <text x="920" y="404">C-14</text>
+              <text x="520" y="85">B-12</text>
+              <text x="520" y="725">D-12</text>
+              <text x="520" y="186" font-size="12">{hero.aisle} B</text>
+              <text x="520" y="650" font-size="12">{hero.aisle} C</text>
+            </g>
+            <rect
+              x="320"
+              y="240"
+              width="400"
+              height="320"
+              fill="rgba(200,52,26,.1)"
+              stroke="#f08f78"
+              stroke-width="1.5"
+              stroke-dasharray="7 5"></rect>
+            <text x="520" y="398" font-size="46" text-anchor="middle" style="fill:rgba(255,255,255,.16)">C-12</text>
+            <text x="520" y="430" font-size="15" text-anchor="middle" style="fill:rgba(255,255,255,.3)">80 m²</text>
+            <g stroke="#f08f78" stroke-width="1" fill="none">
+              <path d="M320 566V600M720 566V600M320 592H720M316 596l8-8M716 596l8-8"></path>
+              <path d="M314 240H280M314 560H280M288 240V560M284 244l8-8M284 564l8-8"></path>
+            </g>
+            <text x="520" y="612" font-size="13" text-anchor="middle" style="fill:#f08f78">10 000</text>
+            <text
+              x="276"
+              y="400"
+              font-size="13"
+              text-anchor="middle"
+              transform="rotate(-90 276 400)"
+              style="fill:#f08f78">8 000</text>
+          </svg>
+        </div>
+        <div class="plot"><div class="pools"></div></div>
+      </div>
+      <figure class="shot">
+        <Image
+          src={shotImage}
+          alt=""
+          widths={[640, 960, 1280, 1600]}
+          sizes="(max-width: 899px) 100vw, 64vw"
+          loading="lazy"
+          decoding="async"
+        />
+        <figcaption class="label-mono">{hero.caption}</figcaption>
+      </figure>
+    </div>
+
+    <div class="container-default stage-in">
+      <div class="panels">
+        <div class="panel is-on" data-beat="0">
+          <h1>{hero.titleLead} <em>{hero.titleAccent}</em></h1>
+          <p>{hero.lead}</p>
+          <div class="actions">
+            <a class="btn btn-primary" href={`#${copy.ids.quote}`}>
+              {t(locale, 'cta.brief')} <span aria-hidden="true">→</span>
+            </a>
+            <a class="btn btn-line" href={`#${copy.ids.cases}`}>{hero.secondary}</a>
+          </div>
+          <p class="hint label-mono">{hero.hint}</p>
+        </div>
+        {
+          hero.beats.map((beat, i) => (
+            <div class="panel" data-beat={i + 1}>
+              <p class="step label-mono">{beat.step}</p>
+              <h2>{beat.title}</h2>
+              <p>{beat.text}</p>
+              {beat.fact && <p class="fact label-mono">{beat.fact}</p>}
+            </div>
+          ))
+        }
+        <div class="panel" data-beat="5">
+          <p class="step label-mono">{hero.final.step}</p>
+          <h2>{hero.final.title}</h2>
+          <p>{hero.final.text}</p>
+          <div class="actions">
+            <a class="btn btn-primary" href={localizedUrl(locale, `realizacje/${hero.final.slug}`)}>
+              {hero.final.cta} <span aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+      </div>
+      <ol class="rail label-mono" aria-hidden="true">
+        {hero.rail.map((item) => <li>{item}</li>)}
+      </ol>
+    </div>
+    <div class="hud label-mono" aria-hidden="true">
+      {hero.hudStand}<br />{hero.hudParts} <b>0/0</b>
+    </div>
+  </div>
+</section>
+
+<script is:inline>
+  (function () {
+    'use strict';
+
+    var build = document.querySelector('.hero-build');
+    if (!build) { return; }
+    var stage = build.querySelector('.stage');
+    var scene = build.querySelector('.scene');
+    var world = build.querySelector('.world');
+    var plot = build.querySelector('.plot');
+    var countEl = build.querySelector('.hud b');
+    var panels = [].slice.call(build.querySelectorAll('.panel'));
+    var railItems = [].slice.call(build.querySelectorAll('.rail li'));
+    var brandA = build.getAttribute('data-brand-a') || '';
+    var brandB = build.getAttribute('data-brand-b') || '';
+    var M = 40; // pikseli na metr
+
+    var MAT = {
+      wood: '#c59a64', white: '#eef0ee', graphite: '#30363b', fabric: '#9aa1a6',
+      alu: '#b4bcc2', bulb: '#ffdcae', slat: '#9c6b3c'
+    };
+    var parts = [];
+
+    function shade(hex, k) {
+      var n = parseInt(hex.slice(1), 16);
+      return 'rgb(' + Math.round(((n >> 16) & 255) * k) + ',' + Math.round(((n >> 8) & 255) * k) + ',' + Math.round((n & 255) * k) + ')';
+    }
+    function face(part, cls, w, h, tf, color, html) {
+      var f = document.createElement('div');
+      f.className = 'f ' + cls;
+      f.style.cssText = 'width:' + w + 'px;height:' + h + 'px;transform:' + tf + ';--c:' + color;
+      if (html) { f.innerHTML = html; }
+      part.appendChild(f);
+    }
+    // Ściana pionowa: dolna krawędź biegnie od punktu (px,py) pod kątem beta, lico na zewnątrz.
+    function wall(part, cls, len, h, px, py, z, beta, color, html) {
+      face(part, cls, len, h, 'translate3d(' + px + 'px,' + (py - h) + 'px,' + z + 'px) rotateZ(' + beta + 'deg) rotateX(-90deg)', color, html);
+    }
+    // Prostopadłościan w metrach, liczony od północno-zachodniego rogu placu.
+    function box(o) {
+      var el = document.createElement('div');
+      el.className = 'part' + (o.glow ? ' is-glow' : '');
+      var x = o.x * M, y = o.y * M, w = o.w * M, d = o.d * M, h = o.h * M, z = (o.z || 0) * M;
+      var c = MAT[o.mat], art = o.art || {};
+      face(el, 'f-top' + (o.top ? ' ' + o.top : ''), w, d, 'translate3d(' + x + 'px,' + y + 'px,' + (z + h) + 'px)', shade(c, 1));
+      wall(el, 's', w, h, x, y + d, z, 0, shade(c, 0.9), art.s);
+      wall(el, 'e', d, h, x + w, y + d, z, -90, shade(c, 0.74), art.e);
+      wall(el, 'w', d, h, x, y, z, 90, shade(c, 0.8), art.w);
+      plot.appendChild(el);
+      parts.push({ el: el, at: o.at, dur: o.dur || 0.05, lift: o.lift || (12 + o.h * 9), t: -1 });
+    }
+
+    var F = 0.08; // grubość podłogi
+    var TOWER = '<div class="art a-tower"><b>' + brandA + '<br>' + brandB + '</b><i></i><u></u><u></u><u></u></div>';
+    var BRAND = brandA + ' ' + brandB;
+
+    function model() {
+      box({ x: 0, y: 0, w: 10, d: 8, h: F, mat: 'wood', top: 'planks', at: 0.16, dur: 0.07, lift: 10 });
+      box({ x: 0, y: 0, w: 6.4, d: 0.15, h: 2.6, z: F, mat: 'white', at: 0.22, art: { s: '<div class="art a-wall"><b>' + BRAND + '</b></div>' } });
+      box({ x: 6.4, y: 0, w: 3.6, d: 2.2, h: 2.6, z: F, mat: 'graphite', at: 0.26, art: { s: '<div class="art a-store"></div>' } });
+      box({ x: 3.9, y: 2.3, w: 2.2, d: 2.0, h: 4.0, z: F, mat: 'white', at: 0.31, dur: 0.08, lift: 64, art: { s: TOWER, e: TOWER, w: TOWER } });
+      box({ x: 0.8, y: 6.4, w: 0.9, d: 0.9, h: 0.9, z: F, mat: 'white', at: 0.37 });
+      box({ x: 2.2, y: 6.6, w: 0.9, d: 0.9, h: 0.6, z: F, mat: 'white', at: 0.39 });
+      box({ x: 1.0, y: 4.4, w: 2.2, d: 0.7, h: 1.1, z: F, mat: 'graphite', at: 0.46, art: { s: '<div class="art a-counter">' + BRAND + '</div>' } });
+      [[4.5, 5.7, 0.5], [5.9, 6.7, 0.52]].forEach(function (t) {
+        box({ x: t[0] + 0.3, y: t[1] + 0.3, w: 0.1, d: 0.1, h: 1.05, z: F, mat: 'graphite', at: t[2] });
+        box({ x: t[0], y: t[1], w: 0.7, d: 0.7, h: 0.05, z: F + 1.05, mat: 'graphite', at: t[2] + 0.01 });
+      });
+      box({ x: 7.3, y: 4.9, w: 2.0, d: 0.8, h: 0.42, z: F, mat: 'fabric', at: 0.54 });
+      box({ x: 7.3, y: 4.9, w: 2.0, d: 0.2, h: 0.82, z: F, mat: 'fabric', at: 0.545 });
+      box({ x: 7.9, y: 6.0, w: 0.9, d: 0.6, h: 0.38, z: F, mat: 'wood', at: 0.56 });
+      box({ x: 7.2, y: 6.5, w: 0.5, d: 0.5, h: 0.4, z: F, mat: 'fabric', at: 0.57 });
+      box({ x: 9.0, y: 6.4, w: 0.5, d: 0.5, h: 0.4, z: F, mat: 'fabric', at: 0.575 });
+      var i;
+      for (i = 0; i < 8; i++) { box({ x: 7.0 + i * 0.4, y: 7.5, w: 0.06, d: 0.25, h: 3.0, z: F, mat: 'slat', at: 0.58 + i * 0.008, dur: 0.035 }); }
+      for (i = 0; i < 8; i++) { box({ x: 6.7, y: 4.5 + i * 0.4, w: 0.25, d: 0.06, h: 3.0, z: F, mat: 'slat', at: 0.6 + i * 0.008, dur: 0.035 }); }
+      box({ x: 6.9, y: 7.5, w: 3.0, d: 0.25, h: 0.12, z: F + 3.0, mat: 'slat', at: 0.665 });
+      box({ x: 6.7, y: 4.4, w: 0.25, d: 3.35, h: 0.12, z: F + 3.0, mat: 'slat', at: 0.67 });
+      [[7.8, 5.7], [8.7, 6.3], [8.0, 7.0]].forEach(function (b, k) {
+        box({ x: b[0], y: b[1], w: 0.14, d: 0.14, h: 0.14, z: 2.3, mat: 'bulb', glow: true, at: 0.675 + k * 0.006, dur: 0.03 });
+      });
+      box({ x: 0.3, y: 0.3, w: 9.4, d: 0.18, h: 0.18, z: 4.5, mat: 'alu', at: 0.685 });
+      box({ x: 0.3, y: 7.5, w: 9.4, d: 0.18, h: 0.18, z: 4.5, mat: 'alu', at: 0.69 });
+      box({ x: 0.3, y: 0.3, w: 0.18, d: 7.4, h: 0.18, z: 4.5, mat: 'alu', at: 0.695 });
+      box({ x: 9.52, y: 0.3, w: 0.18, d: 7.4, h: 0.18, z: 4.5, mat: 'alu', at: 0.7 });
+    }
+
+    function clamp(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
+    function easeOut(t) { return 1 - Math.pow(1 - t, 3); }
+    function easeInOut(t) { return t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; }
+
+    var baseScale = 1;
+    var beat = -1;
+    var BEATS = [0.07, 0.2, 0.44, 0.72, 0.88]; // progi kolejnych kroków
+
+    function fit() {
+      var w = scene.clientWidth, h = scene.clientHeight;
+      var narrow = window.innerWidth < 900;
+      baseScale = narrow ? Math.min(w / 560, h / 430) : Math.min((w * 0.62) / 760, h / 660);
+      baseScale = Math.max(0.36, Math.min(1.3, baseScale));
+    }
+
+    function render(p) {
+      var cam = easeInOut(clamp(p / 0.86));
+      world.style.setProperty('--rx', (36 + 26 * easeInOut(clamp(p / 0.46))).toFixed(2) + 'deg');
+      world.style.setProperty('--rz', (-30 + 58 * cam).toFixed(2) + 'deg');
+      world.style.setProperty('--s', (baseScale * (1 + 0.16 * cam)).toFixed(4));
+      world.style.setProperty('--glow', clamp((p - 0.72) / 0.1).toFixed(3));
+      stage.style.setProperty('--shot', clamp((p - 0.88) / 0.08).toFixed(3));
+
+      var done = 0;
+      for (var i = 0; i < parts.length; i++) {
+        var pt = parts[i];
+        var t = clamp((p - pt.at) / pt.dur);
+        if (t >= 1) { done++; }
+        if (t !== pt.t) {
+          pt.t = t;
+          pt.el.style.setProperty('--fill', easeOut(t).toFixed(3));
+          pt.el.style.transform = 'translateZ(' + (pt.lift * 4 * t * (1 - t)).toFixed(1) + 'px)';
+        }
+      }
+      if (countEl) { countEl.textContent = (done < 10 ? '0' : '') + done + '/' + parts.length; }
+
+      var b = 0;
+      for (var k = 0; k < BEATS.length; k++) { if (p >= BEATS[k]) { b = k + 1; } }
+      if (b !== beat) {
+        beat = b;
+        panels.forEach(function (el) { el.classList.toggle('is-on', +el.getAttribute('data-beat') === b); });
+        var r = b === 0 ? -1 : Math.min(b, 4) - 1;
+        railItems.forEach(function (el, idx) { el.classList.toggle('is-on', idx === r); });
+      }
+    }
+
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var odd = window.innerHeight > 2400 || window.innerHeight < 520;
+    var live = !reduce && !odd;
+    var target = 0, current = 0, ticking = false;
+
+    function measure() {
+      // ile drogi przypiętej sceny już minęło: 0 na starcie, 1 gdy scena odjeżdża
+      var total = build.offsetHeight - stage.offsetHeight;
+      var passed = (parseFloat(getComputedStyle(stage).top) || 0) - build.getBoundingClientRect().top;
+      target = total > 0 ? clamp(passed / total) : 0;
+    }
+    function frame() {
+      current += (target - current) * 0.16;
+      if (Math.abs(target - current) < 0.0006) { current = target; }
+      render(current);
+      if (current !== target) { requestAnimationFrame(frame); } else { ticking = false; }
+    }
+    function kick() {
+      measure();
+      if (!ticking) { ticking = true; requestAnimationFrame(frame); }
+    }
+
+    try {
+      model();
+      build.classList.add('is-ready', live ? 'is-live' : 'is-static');
+      fit();
+      if (live) {
+        measure(); current = target; render(current);
+        window.addEventListener('scroll', kick, { passive: true });
+        window.addEventListener('resize', function () { fit(); kick(); render(current); });
+        // po wczytaniu czcionek i przywróceniu pozycji przewijania wymiary mogą się zmienić
+        window.addEventListener('load', function () { fit(); kick(); render(current); });
+      } else {
+        render(0.84);
+        panels.forEach(function (el) { el.classList.add('is-on'); });
+        window.addEventListener('resize', function () { fit(); render(0.84); });
+      }
+    } catch (e) {
+      build.classList.remove('is-ready', 'is-live', 'is-static');
+    }
+  })();
+</script>
+
+<style is:global>
+  .hero-build {
+    --focus-ring: var(--color-rust-soft);
+    position: relative;
+    background: var(--color-ink);
+    color: #fff;
+    font-size: 1.0625rem;
+    line-height: 1.55;
+  }
+  .hero-build .stage {
+    position: relative;
+    overflow: hidden;
+    min-height: 640px;
+    background: radial-gradient(120% 90% at 68% 40%, #222a30 0%, var(--color-ink) 62%);
+  }
+  .hero-build.is-live {
+    height: 560vh;
+  }
+  .hero-build.is-live .stage {
+    position: sticky;
+    top: var(--header-h);
+    height: calc(100vh - var(--header-h));
+    height: calc(100svh - var(--header-h));
+    min-height: 0;
+  }
+  .hero-build .stage::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(90deg, rgb(17 20 23 / 0.94) 0%, rgb(17 20 23 / 0.8) 30%, rgb(17 20 23 / 0) 58%);
+    pointer-events: none;
+  }
+  .hero-build .scene {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    perspective: 1700px;
+    perspective-origin: 66% 42%;
+    pointer-events: none;
+  }
+  .hero-build .world {
+    position: absolute;
+    left: 66%;
+    top: 58%;
+    width: 1040px;
+    height: 800px;
+    margin: -400px 0 0 -520px;
+    transform-style: preserve-3d;
+    transform: scale3d(var(--s, 1), var(--s, 1), var(--s, 1)) rotateX(var(--rx, 36deg)) rotateZ(var(--rz, -30deg));
+    will-change: transform;
+  }
+  .hero-build .plan-ink {
+    position: absolute;
+    inset: 0;
+    opacity: calc(1 - 0.55 * var(--glow, 0));
+    background-image:
+      linear-gradient(rgb(255 255 255 / 0.055) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(255 255 255 / 0.055) 1px, transparent 1px);
+    background-size: 40px 40px;
+    -webkit-mask-image: radial-gradient(closest-side, #000 60%, transparent 100%);
+    mask-image: radial-gradient(closest-side, #000 60%, transparent 100%);
+  }
+  .hero-build .plan-ink svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+  .hero-build .plan-ink text {
+    font-family: var(--font-mono);
+    fill: rgb(255 255 255 / 0.5);
+    letter-spacing: 0.08em;
+  }
+  .hero-build .plot {
+    position: absolute;
+    left: 320px;
+    top: 240px;
+    width: 400px;
+    height: 320px;
+    transform-style: preserve-3d;
+  }
+  .hero-build .pools {
+    position: absolute;
+    inset: 0;
+    transform: translateZ(5px);
+    opacity: var(--glow, 0);
+    background:
+      radial-gradient(70px 56px at 50% 84%, rgb(255 236 200 / 0.55), transparent),
+      radial-gradient(96px 76px at 84% 76%, rgb(255 214 160 / 0.5), transparent),
+      radial-gradient(76px 62px at 20% 70%, rgb(255 236 200 / 0.42), transparent);
+  }
+  .hero-build .part {
+    position: absolute;
+    left: 0;
+    top: 0;
+    transform-style: preserve-3d;
+    --fill: 0;
+  }
+  .hero-build .f {
+    position: absolute;
+    left: 0;
+    top: 0;
+    transform-origin: 0 100%;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+    border: 1px solid rgb(204 216 226 / calc(0.55 * (1 - var(--fill))));
+    background: rgb(204 216 226 / calc(0.045 * (1 - var(--fill))));
+  }
+  .hero-build .f.f-top {
+    transform-origin: 0 0;
+  }
+  .hero-build .f::before {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    background: var(--c);
+    opacity: var(--fill);
+  }
+  .hero-build .f::after {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    background: #05070a;
+    opacity: calc(0.36 * var(--fill) * (1 - var(--glow, 0)));
+  }
+  .hero-build .f.planks::before {
+    background: repeating-linear-gradient(90deg, #c59a64 0 15px, #b48954 15px 16px);
+  }
+  .hero-build .part.is-glow .f::after {
+    display: none;
+  }
+  .hero-build .part.is-glow .f {
+    box-shadow: 0 0 calc(var(--glow, 0) * 22px) calc(var(--glow, 0) * 5px) rgb(255 200 150 / calc(var(--glow, 0) * 0.85));
+  }
+  .hero-build .art {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    opacity: var(--fill);
+    font-family: var(--font-display);
+    color: #15181b;
+  }
+  .hero-build .a-tower {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
+    padding-top: 16px;
+  }
+  .hero-build .a-tower b {
+    font-size: 19px;
+    line-height: 0.95;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    text-align: center;
+    text-shadow: 0 0 calc(var(--glow, 0) * 9px) rgb(200 52 26 / calc(var(--glow, 0) * 0.95));
+  }
+  .hero-build .a-tower i {
+    width: 30px;
+    height: 5px;
+    background: var(--color-rust);
+  }
+  .hero-build .a-tower u {
+    width: 54%;
+    height: 3px;
+    margin-top: 4px;
+    background: #c4c9cd;
+  }
+  .hero-build .a-wall {
+    background:
+      linear-gradient(115deg, #c8341a 0 33%, transparent 33%),
+      linear-gradient(115deg, transparent 0 37%, #15181b 37% 38.2%, transparent 38.2%);
+  }
+  .hero-build .a-wall b {
+    position: absolute;
+    right: 16px;
+    top: 20px;
+    font-size: 18px;
+    line-height: 1;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+  }
+  .hero-build .a-counter {
+    display: grid;
+    place-items: center;
+    border-bottom: 5px solid var(--color-rust);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+  }
+  .hero-build .a-store::before {
+    content: '';
+    position: absolute;
+    left: 16%;
+    bottom: 0;
+    width: 34px;
+    height: 82px;
+    border: 1px solid rgb(255 255 255 / 0.4);
+    border-bottom: 0;
+  }
+
+  /* zdjęcie prawdziwego stoiska, w które przechodzi model */
+  .hero-build .shot {
+    position: absolute;
+    inset: 0 0 0 36%;
+    margin: 0;
+    opacity: var(--shot, 0);
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 22%);
+    mask-image: linear-gradient(90deg, transparent, #000 22%);
+  }
+  .hero-build .shot img {
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    object-fit: cover;
+  }
+  .hero-build .shot figcaption {
+    position: absolute;
+    right: var(--space-6);
+    bottom: 20px;
+    padding: 6px 10px;
+    background: rgb(8 10 12 / 0.78);
+    color: #fff;
+  }
+
+  .hero-build .stage-in {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-rows: 1fr auto;
+    height: 100%;
+    min-height: inherit;
+  }
+  .hero-build .panels {
+    display: grid;
+    align-self: center;
+    max-width: 600px;
+    padding-block: 28px;
+  }
+  .hero-build .panel {
+    grid-area: 1 / 1;
+    align-self: center;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(14px);
+    transition:
+      opacity 0.35s,
+      transform 0.35s,
+      visibility 0s 0.35s;
+  }
+  .hero-build .panel.is-on {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition:
+      opacity 0.35s,
+      transform 0.35s;
+  }
+  .hero-build .panel h1 {
+    font-size: clamp(2.5rem, 5.6vw, 4.9rem);
+    line-height: 0.98;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.005em;
+  }
+  .hero-build .panel h1 em {
+    display: block;
+    font-style: normal;
+    color: var(--color-rust-soft);
+  }
+  .hero-build .panel h2 {
+    font-size: clamp(2rem, 4.2vw, 3.4rem);
+    line-height: 1.02;
+  }
+  .hero-build .panel p {
+    margin-top: 18px;
+    max-width: 46ch;
+    font-size: clamp(1rem, 1.25vw, 1.2rem);
+    color: rgb(255 255 255 / 0.86);
+  }
+  .hero-build .panel .step {
+    margin: 0 0 14px;
+    font-size: 0.78rem;
+    color: var(--color-rust-soft);
+  }
+  .hero-build .panel .fact {
+    font-size: 0.78rem;
+    color: rgb(255 255 255 / 0.62);
+  }
+  .hero-build .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 28px;
+  }
+  .hero-build .panel .hint {
+    font-size: 0.78rem;
+    color: rgb(255 255 255 / 0.6);
+  }
+  .hero-build .rail {
+    display: flex;
+    gap: 26px;
+    margin: 0;
+    padding: 0 0 22px;
+    list-style: none;
+    color: rgb(255 255 255 / 0.45);
+  }
+  .hero-build .rail li {
+    padding-top: 10px;
+    border-top: 2px solid rgb(255 255 255 / 0.16);
+    min-width: 92px;
+    transition:
+      color 0.25s,
+      border-color 0.25s;
+  }
+  .hero-build .rail li.is-on {
+    color: #fff;
+    border-top-color: var(--color-rust);
+  }
+  .hero-build .hud {
+    position: absolute;
+    z-index: 2;
+    right: var(--space-6);
+    top: 20px;
+    text-align: right;
+    color: rgb(255 255 255 / 0.6);
+    line-height: 1.7;
+    opacity: calc(1 - var(--shot, 0));
+  }
+  .hero-build .hud b {
+    font-weight: 500;
+    color: #fff;
+  }
+
+  /* bez skryptu albo po błędzie: sam nagłówek i zdjęcie realizacji */
+  .hero-build:not(.is-ready) .hud,
+  .hero-build:not(.is-ready) .rail,
+  .hero-build:not(.is-ready) .world {
+    display: none;
+  }
+  .hero-build:not(.is-ready) .shot {
+    opacity: 1;
+  }
+
+  /* tryb bez przypinania (ograniczony ruch albo nietypowa wysokość okna) */
+  .hero-build.is-static .stage {
+    min-height: 0;
+  }
+  .hero-build.is-static .scene {
+    position: relative;
+    height: min(66vh, 560px);
+  }
+  .hero-build.is-static .stage::before {
+    display: none;
+  }
+  .hero-build.is-static .world {
+    left: 50%;
+  }
+  .hero-build.is-static .shot {
+    display: none;
+  }
+  .hero-build.is-static .panels {
+    max-width: none;
+    gap: 32px;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  }
+  .hero-build.is-static .panel {
+    grid-area: auto;
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    align-self: start;
+  }
+  .hero-build.is-static .panel[data-beat='0'] {
+    grid-column: 1 / -1;
+  }
+  .hero-build.is-static .rail,
+  .hero-build.is-static .hud,
+  .hero-build.is-static .panel .hint {
+    display: none;
+  }
+
+  @media (min-width: 768px) {
+    .hero-build .shot figcaption,
+    .hero-build .hud {
+      right: var(--space-12);
+    }
+  }
+
+  @media (max-width: 899px) {
+    .hero-build.is-live {
+      height: 520vh;
+    }
+    .hero-build .scene {
+      inset: 50% 0 0 0;
+      perspective-origin: 50% 40%;
+    }
+    .hero-build .world {
+      left: 50%;
+      top: 56%;
+    }
+    .hero-build .stage::before {
+      background: linear-gradient(180deg, rgb(17 20 23 / 0.96) 0%, rgb(17 20 23 / 0.9) 44%, rgb(17 20 23 / 0) 60%);
+    }
+    .hero-build .shot {
+      inset: 0;
+      -webkit-mask-image: linear-gradient(180deg, transparent, #000 16%);
+      mask-image: linear-gradient(180deg, transparent, #000 16%);
+    }
+    .hero-build .stage-in {
+      grid-template-rows: auto 1fr auto;
+    }
+    .hero-build .panels {
+      align-self: start;
+      padding-block: 22px 0;
+    }
+    .hero-build .panel {
+      align-self: start;
+    }
+    .hero-build .panel h1 {
+      font-size: clamp(2.1rem, 10.5vw, 3rem);
+    }
+    .hero-build .panel h2 {
+      font-size: clamp(1.8rem, 8vw, 2.4rem);
+    }
+    .hero-build .panel p {
+      margin-top: 12px;
+      font-size: 1rem;
+    }
+    .hero-build .actions {
+      margin-top: 18px;
+    }
+    .hero-build .actions .btn-line,
+    .hero-build .panel .hint {
+      display: none;
+    }
+    .hero-build .rail {
+      grid-row: 3;
+      gap: 8px;
+      justify-content: space-between;
+      padding-bottom: 14px;
+    }
+    .hero-build .rail li {
+      min-width: 0;
+      flex: 1;
+      font-size: 10px;
+      letter-spacing: 0;
+      white-space: nowrap;
+      overflow: hidden;
+    }
+    .hero-build .hud {
+      display: none;
+    }
+    .hero-build .shot figcaption {
+      right: auto;
+      left: var(--space-6);
+      bottom: 58px;
+      font-size: 10.5px;
+    }
+    .hero-build.is-static .scene {
+      inset: auto;
+    }
+  }
+</style>

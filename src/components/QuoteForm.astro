@@ -1,0 +1,437 @@
+---
+/**
+ * Formularz zapytania o wycenę: strona główna i strona kontaktu.
+ *
+ * Wysyłka idzie przez Web3Forms, gdy przy budowaniu jest PUBLIC_WEB3FORMS_KEY.
+ * Bez klucza formularz niczego sam nie wyśle, więc składa gotową wiadomość
+ * i otwiera program pocztowy (i mówi to wprost, zamiast udawać sukces).
+ *
+ * Bez JavaScriptu: formularz idzie zwykłym POST-em, a Web3Forms odsyła na stronę
+ * kontaktu z kotwicą potwierdzenia, którą pokazuje sam CSS (`:target`).
+ */
+import { localizedUrl } from '@i18n/utils';
+import type { Locale } from '@i18n/routes';
+import { CONTACT_EMAIL, PHONE_DISPLAY } from '~/data/kontakt';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+
+const KEY: string = import.meta.env.PUBLIC_WEB3FORMS_KEY ?? '';
+
+const COPY = {
+  pl: {
+    fair: 'Targi i termin',
+    fairPlaceholder: 'np. Plastpol, maj 2027',
+    fairError: 'Wpisz nazwę targów albo chociaż miesiąc.',
+    area: 'Powierzchnia stoiska',
+    areas: [
+      ['do 20 m2', 'do 20 m²'],
+      ['20-50 m2', '20-50 m²'],
+      ['50-100 m2', '50-100 m²'],
+      ['ponad 100 m2', 'ponad 100 m²'],
+      ['nie wiem', 'jeszcze nie wiem'],
+    ],
+    contact: 'E-mail albo telefon',
+    contactError: 'Podaj e-mail albo numer telefonu, żebyśmy mogli odpisać.',
+    message: 'Co jeszcze warto wiedzieć',
+    optional: '(nieobowiązkowe)',
+    messagePlaceholder: 'np. stoisko narożne, trzy maszyny, potrzebne zaplecze',
+    submit: 'Wyślij zapytanie',
+    sending: 'Wysyłam...',
+    fine: 'Dane z formularza służą tylko do odpowiedzi na to zapytanie. Szczegóły:',
+    fineLink: 'polityka prywatności',
+    sentId: 'wyslano',
+    sentTitle: 'Zapytanie przyjęte',
+    sentText: `Odezwiemy się w ciągu 1 dnia roboczego. Jeśli sprawa jest pilna, zadzwoń: ${PHONE_DISPLAY}.`,
+    mailTitle: 'Dokończ w programie pocztowym',
+    mailText: `Otworzyliśmy Twój program pocztowy z gotową wiadomością, wystarczy ją wysłać. Jeśli nic się nie otworzyło, napisz na ${CONTACT_EMAIL} albo zadzwoń: ${PHONE_DISPLAY}.`,
+    fail: `Nie udało się wysłać zapytania. Spróbuj jeszcze raz albo zadzwoń: ${PHONE_DISPLAY}.`,
+    subject: 'Zapytanie o stoisko',
+    mailLabels: { fair: 'Targi i termin', area: 'Powierzchnia', contact: 'Kontakt', message: 'Uwagi' },
+  },
+  en: {
+    fair: 'Fair and date',
+    fairPlaceholder: 'e.g. Plastpol, May 2027',
+    fairError: 'Enter the fair name or at least the month.',
+    area: 'Stand area',
+    areas: [
+      ['do 20 m2', 'up to 20 m²'],
+      ['20-50 m2', '20-50 m²'],
+      ['50-100 m2', '50-100 m²'],
+      ['ponad 100 m2', 'over 100 m²'],
+      ['nie wiem', 'not sure yet'],
+    ],
+    contact: 'E-mail or phone',
+    contactError: 'Give us an e-mail address or a phone number so we can reply.',
+    message: 'Anything else we should know',
+    optional: '(optional)',
+    messagePlaceholder: 'e.g. corner stand, three machines, storage room needed',
+    submit: 'Send request',
+    sending: 'Sending...',
+    fine: 'We use the data from this form only to answer your request. Details:',
+    fineLink: 'privacy policy',
+    sentId: 'sent',
+    sentTitle: 'Request received',
+    sentText: `We will get back to you within 1 business day. If it is urgent, call: ${PHONE_DISPLAY}.`,
+    mailTitle: 'Finish in your mail app',
+    mailText: `We opened your mail app with a ready message, just send it. If nothing opened, write to ${CONTACT_EMAIL} or call: ${PHONE_DISPLAY}.`,
+    fail: `We could not send your request. Try again or call: ${PHONE_DISPLAY}.`,
+    subject: 'Stand quote request',
+    mailLabels: { fair: 'Fair and date', area: 'Stand area', contact: 'Contact', message: 'Notes' },
+  },
+} as const;
+
+const c = COPY[locale];
+const site = Astro.site ?? new URL('https://strefaexpo.pl');
+const redirect = `${new URL(localizedUrl(locale, 'kontakt'), site).href}#${c.sentId}`;
+---
+
+<div
+  class="quote"
+  data-quote
+  data-key={KEY}
+  data-email={CONTACT_EMAIL}
+  data-subject={c.subject}
+  data-locale={locale}
+  data-labels={JSON.stringify(c.mailLabels)}
+>
+  <form
+    action={KEY ? 'https://api.web3forms.com/submit' : `mailto:${CONTACT_EMAIL}`}
+    method="post"
+    enctype={KEY ? undefined : 'text/plain'}
+  >
+    {
+      KEY && (
+        <>
+          <input type="hidden" name="access_key" value={KEY} />
+          <input type="hidden" name="from_name" value="Strefa Expo, strona" />
+          <input type="hidden" name="subject" value={c.subject} />
+          <input type="hidden" name="redirect" value={redirect} />
+        </>
+      )
+    }
+    {/* Pułapka na boty: człowiek tego pola nie widzi i go nie zaznaczy */}
+    <input type="checkbox" name="botcheck" class="trap" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+    <div class="field">
+      <label for="q-fair">{c.fair}</label>
+      <input
+        type="text"
+        id="q-fair"
+        name="targi"
+        placeholder={c.fairPlaceholder}
+        autocomplete="off"
+        required
+      />
+      <span class="err" id="q-fair-err" hidden>{c.fairError}</span>
+    </div>
+
+    <fieldset class="field">
+      <legend>{c.area}</legend>
+      <div class="chips">
+        {
+          c.areas.map(([value, label], i) => (
+            <label>
+              <input type="radio" name="powierzchnia" value={value} checked={i === c.areas.length - 1} />
+              <span>{label}</span>
+            </label>
+          ))
+        }
+      </div>
+    </fieldset>
+
+    <div class="field">
+      <label for="q-contact">{c.contact}</label>
+      <input type="text" id="q-contact" name="kontakt" autocomplete="email" required />
+      <span class="err" id="q-contact-err" hidden>{c.contactError}</span>
+    </div>
+
+    <div class="field">
+      <label for="q-msg">{c.message} <small>{c.optional}</small></label>
+      <textarea id="q-msg" name="uwagi" placeholder={c.messagePlaceholder}></textarea>
+    </div>
+
+    <div>
+      <button class="btn btn-dark" type="submit" data-sending={c.sending}>
+        <span data-label>{c.submit}</span> <span aria-hidden="true">→</span>
+      </button>
+    </div>
+    <p class="err" data-fail role="alert" hidden>{c.fail}</p>
+    <p class="fine">
+      {c.fine} <a href={localizedUrl(locale, 'polityka-prywatnosci')}>{c.fineLink}</a>.
+    </p>
+  </form>
+
+  <div class="done" id={c.sentId} data-done="sent" role="status" tabindex="-1">
+    <h3>{c.sentTitle}</h3>
+    <p>{c.sentText}</p>
+  </div>
+  <div class="done" data-done="mail" role="status" tabindex="-1">
+    <h3>{c.mailTitle}</h3>
+    <p>{c.mailText}</p>
+  </div>
+</div>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-quote]');
+  const form = root?.querySelector<HTMLFormElement>('form');
+  const fair = form?.querySelector<HTMLInputElement>('#q-fair');
+  const contact = form?.querySelector<HTMLInputElement>('#q-contact');
+  const message = form?.querySelector<HTMLTextAreaElement>('#q-msg');
+  const button = form?.querySelector<HTMLButtonElement>('button[type="submit"]');
+
+  if (root && form && fair && contact && message && button) {
+    const email = root.dataset.email ?? '';
+    const subject = root.dataset.subject ?? '';
+    const labels = JSON.parse(root.dataset.labels ?? '{}') as Record<string, string>;
+    const fail = form.querySelector<HTMLElement>('[data-fail]');
+    const buttonLabel = button.querySelector<HTMLElement>('[data-label]');
+    const idleText = buttonLabel?.textContent ?? '';
+
+    // Walidację robimy sami, żeby komunikaty były po ludzku i w języku strony.
+    form.noValidate = true;
+
+    const check = (input: HTMLInputElement, ok: boolean): boolean => {
+      const err = document.getElementById(`${input.id}-err`);
+      input.setAttribute('aria-invalid', ok ? 'false' : 'true');
+      if (ok) {
+        input.removeAttribute('aria-describedby');
+      } else {
+        input.setAttribute('aria-describedby', `${input.id}-err`);
+      }
+      if (err) err.hidden = ok;
+      return ok;
+    };
+
+    const show = (name: 'sent' | 'mail'): void => {
+      const done = root.querySelector<HTMLElement>(`[data-done="${name}"]`);
+      if (!done) return;
+      form.hidden = true;
+      done.classList.add('is-on');
+      done.focus();
+    };
+
+    const setBusy = (busy: boolean): void => {
+      button.disabled = busy;
+      if (buttonLabel) buttonLabel.textContent = busy ? (button.dataset.sending ?? idleText) : idleText;
+    };
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+
+      const fairValue = fair.value.trim();
+      const contactValue = contact.value.trim();
+      const isEmail = /^\S+@\S+\.\S+$/.test(contactValue);
+      const fairOk = check(fair, fairValue.length > 1);
+      const contactOk = check(contact, isEmail || contactValue.replace(/\D/g, '').length >= 9);
+      if (!fairOk) {
+        fair.focus();
+        return;
+      }
+      if (!contactOk) {
+        contact.focus();
+        return;
+      }
+
+      const trap = form.querySelector<HTMLInputElement>('input[name="botcheck"]');
+      if (trap?.checked) return;
+
+      const area =
+        form.querySelector<HTMLInputElement>('input[name="powierzchnia"]:checked')?.value ?? '';
+      const note = message.value.trim();
+      const title = `${subject}: ${fairValue}`;
+      const key = root.dataset.key ?? '';
+
+      if (!key) {
+        const lines = [
+          `${labels.fair}: ${fairValue}`,
+          `${labels.area}: ${area}`,
+          `${labels.contact}: ${contactValue}`,
+        ];
+        if (note) lines.push(`${labels.message}: ${note}`);
+        // Link zamiast location.href: klik da się przechwycić i sprawdzić, a działa tak samo.
+        const link = document.createElement('a');
+        link.href = `mailto:${email}?subject=${encodeURIComponent(title)}&body=${encodeURIComponent(lines.join('\n'))}`;
+        link.hidden = true;
+        document.body.append(link);
+        link.click();
+        link.remove();
+        show('mail');
+        return;
+      }
+
+      const payload: Record<string, string> = {
+        access_key: key,
+        subject: title,
+        from_name: 'Strefa Expo, strona',
+        'Targi i termin': fairValue,
+        Powierzchnia: area,
+        Kontakt: contactValue,
+        Uwagi: note || '(brak)',
+        Strona: `${window.location.pathname} (${root.dataset.locale ?? ''})`,
+      };
+      // Dzięki temu „Odpowiedz” w poczcie trafia od razu do klienta.
+      if (isEmail) payload.email = contactValue;
+
+      if (fail) fail.hidden = true;
+      setBusy(true);
+      fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify(payload),
+      })
+        .then(async (res) => {
+          const data = (await res.json()) as { success?: boolean };
+          if (!res.ok || !data.success) throw new Error('web3forms');
+          const tracked = window as unknown as { dataLayer?: Array<Record<string, unknown>> };
+          tracked.dataLayer?.push({ event: 'generate_lead', form: 'wycena' });
+          show('sent');
+        })
+        .catch(() => {
+          setBusy(false);
+          if (fail) fail.hidden = false;
+        });
+    });
+  }
+</script>
+
+<style>
+  .quote {
+    --focus-ring: var(--color-ink);
+    min-width: 0;
+    color: var(--color-ink);
+  }
+  form {
+    display: grid;
+    gap: 20px;
+    padding: clamp(20px, 3vw, 32px);
+    background: var(--color-paper);
+    border: 1px solid var(--color-concrete);
+  }
+  .trap {
+    display: none;
+  }
+  .field {
+    display: grid;
+    gap: 7px;
+    min-width: 0;
+  }
+  fieldset {
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  .field label,
+  .field legend {
+    padding: 0;
+    font-weight: 600;
+    font-size: 0.98rem;
+  }
+  .field small {
+    color: var(--color-steel);
+    font-size: 0.86rem;
+    font-weight: 400;
+  }
+  input[type='text'],
+  textarea {
+    width: 100%;
+    padding: 12px 14px;
+    font: inherit;
+    color: var(--color-ink);
+    background: var(--color-snow);
+    border: 1px solid #9aa0a4;
+    border-radius: var(--radius-sm);
+  }
+  input[type='text']::placeholder,
+  textarea::placeholder {
+    color: var(--color-steel);
+    opacity: 1;
+  }
+  input[type='text']:focus,
+  textarea:focus {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 1px;
+    border-color: var(--color-ink);
+  }
+  textarea {
+    min-height: 92px;
+    resize: vertical;
+  }
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 7px;
+  }
+  .chips label {
+    font-weight: 500;
+    cursor: pointer;
+  }
+  .chips input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .chips span {
+    display: block;
+    padding: 9px 13px;
+    border: 1px solid #9aa0a4;
+    border-radius: var(--radius-sm);
+    background: var(--color-snow);
+    font-size: 0.95rem;
+  }
+  .chips input:checked + span {
+    background: var(--color-ink);
+    border-color: var(--color-ink);
+    color: #fff;
+  }
+  .chips input:focus-visible + span {
+    outline: 2px solid var(--color-rust);
+    outline-offset: 2px;
+  }
+  .err {
+    color: #a11d08;
+    font-size: 0.9rem;
+    font-weight: 500;
+  }
+  [aria-invalid='true'] {
+    border-color: #a11d08 !important;
+  }
+  button:disabled {
+    opacity: 0.6;
+    cursor: progress;
+  }
+  .fine {
+    color: var(--color-iron);
+    font-size: 0.88rem;
+  }
+  .fine a {
+    text-decoration: underline;
+  }
+
+  /* Potwierdzenie: włącza je skrypt (.is-on) albo kotwica po powrocie z Web3Forms (:target) */
+  .done {
+    display: none;
+    padding: clamp(24px, 4vw, 40px);
+    background: var(--color-paper);
+    border: 1px solid var(--color-concrete);
+  }
+  .done.is-on,
+  .done:target {
+    display: block;
+  }
+  .quote:has(.done:target) form {
+    display: none;
+  }
+  .done h3 {
+    font-size: 1.9rem;
+    line-height: 1.1;
+  }
+  .done p {
+    margin-top: 10px;
+    color: var(--color-iron);
+  }
+</style>

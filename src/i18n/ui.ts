@@ -1,7 +1,7 @@
 import type { Locale } from './routes';
 
 /**
- * Flat UI dictionary — small, no runtime i18n lib.
+ * Flat UI dictionary: small, no runtime i18n lib.
  * Keys are dotted strings; missing EN falls back to PL.
  *
  * Convention: keep strings semantic, not positional.
@@ -17,10 +17,14 @@ export const UI = {
     'nav.services': 'Usługi',
     'nav.blog': 'Blog',
     'nav.contact': 'Kontakt',
+    'nav.cities': 'Miasta',
+    'nav.primary': 'Główna',
+    'nav.menu': 'Menu',
+    'nav.menu_close': 'Zamknij menu',
+    'nav.call': 'Zadzwoń',
+    'nav.skip': 'Przejdź do treści',
 
-    'cta.brief': 'Zamów wycenę',
-    'cta.brief.short': 'Wycena',
-    'cta.contact': 'Skontaktuj się',
+    'cta.brief': 'Wyceń stoisko',
     'cta.see_realizations': 'Zobacz realizacje',
     'cta.read_more': 'Czytaj dalej',
 
@@ -32,30 +36,15 @@ export const UI = {
     'footer.cities': 'Stoiska targowe',
     'footer.privacy': 'Polityka prywatności',
     'footer.cookies': 'Polityka cookies',
+    'footer.cookie_settings': 'Ustawienia cookies',
     'footer.copyright': '© {year} Strefa Expo. Wszelkie prawa zastrzeżone.',
 
-    'meta.home.title': 'Strefa Expo — stoiska targowe szyte na miarę',
+    'meta.home.title': 'Stoiska targowe od projektu po demontaż | Strefa Expo',
     'meta.home.description':
-      'Projekt, produkcja, transport, montaż i demontaż stoisk targowych w Polsce i UE. 5-stopniowy proces, terminy bez kompromisów.',
-
-    'process.step.1.title': 'Projekt',
-    'process.step.1.desc':
-      'Brief, koncepcja 3D, dobór materiałów. Otrzymujesz wizualizację przed produkcją.',
-    'process.step.2.title': 'Produkcja',
-    'process.step.2.desc':
-      'CNC, druk wielkoformatowy, aluminium modułowe, meble custom — wszystko we własnej hali.',
-    'process.step.3.title': 'Transport',
-    'process.step.3.desc':
-      'Logistyka pod targi w Polsce i UE. Pełna odpowiedzialność za czas dostawy.',
-    'process.step.4.title': 'Montaż',
-    'process.step.4.desc':
-      'Ekipa techniczna na miejscu, montaż 24/7 do pełnej gotowości stoiska na otwarcie.',
-    'process.step.5.title': 'Demontaż',
-    'process.step.5.desc':
-      'Po targach — szybki demontaż i magazynowanie elementów wielokrotnego użytku.',
+      'Projektujemy, produkujemy, przywozimy i montujemy stoiska targowe w Polsce i UE. Wstępną wycenę dostajesz w 1 dzień roboczy.',
 
     'realizations.heading': 'Wybrane realizacje',
-    'realizations.empty': 'Wkrótce — pierwsze realizacje wkrótce.',
+    'realizations.empty': 'Pierwsze realizacje pojawią się wkrótce.',
     'realizations.meta.client': 'Klient',
     'realizations.meta.fair': 'Targi',
     'realizations.meta.year': 'Rok',
@@ -64,21 +53,7 @@ export const UI = {
 
     'contact.heading': 'Powiedz, czego potrzebujesz',
     'contact.subheading':
-      'Krótki brief — wracamy z wstępną wyceną w ciągu 1 dnia roboczego.',
-    'contact.form.fair': 'Targi (nazwa imprezy)',
-    'contact.form.date': 'Termin',
-    'contact.form.area': 'Powierzchnia (m²)',
-    'contact.form.budget': 'Budżet (od – do)',
-    'contact.form.message': 'Opis stoiska / czego potrzebujesz',
-    'contact.form.email': 'Twój email',
-    'contact.form.phone': 'Telefon',
-    'contact.form.consent':
-      'Wyrażam zgodę na przetwarzanie danych w celu odpowiedzi na zapytanie.',
-    'contact.form.submit': 'Wyślij brief',
-    'contact.form.success':
-      'Dzięki — wracamy w ciągu 1 dnia roboczego.',
-    'contact.form.error':
-      'Coś poszło nie tak. Spróbuj ponownie albo napisz mailem.',
+      'Napisz, na jakie targi jedziesz i ile masz metrów. Wstępną wycenę odsyłamy w 1 dzień roboczy.',
 
     'consent.title': 'Cookies i analytics',
     'consent.message':
@@ -96,10 +71,14 @@ export const UI = {
     'nav.services': 'Services',
     'nav.blog': 'Blog',
     'nav.contact': 'Contact',
+    'nav.cities': 'Cities',
+    'nav.primary': 'Primary',
+    'nav.menu': 'Menu',
+    'nav.menu_close': 'Close menu',
+    'nav.call': 'Call',
+    'nav.skip': 'Skip to main content',
 
     'cta.brief': 'Get a quote',
-    'cta.brief.short': 'Quote',
-    'cta.contact': 'Contact us',
     'cta.see_realizations': 'View realizations',
     'cta.read_more': 'Read more',
 
@@ -111,30 +90,15 @@ export const UI = {
     'footer.cities': 'Exhibition stands',
     'footer.privacy': 'Privacy policy',
     'footer.cookies': 'Cookie policy',
+    'footer.cookie_settings': 'Cookie preferences',
     'footer.copyright': '© {year} Strefa Expo. All rights reserved.',
 
-    'meta.home.title': 'Strefa Expo — custom-built trade fair stands',
+    'meta.home.title': 'Trade fair stands from design to dismantling | Strefa Expo',
     'meta.home.description':
-      'Design, manufacturing, transport, installation and dismantling of trade fair stands in Poland and the EU. 5-step process, no missed deadlines.',
-
-    'process.step.1.title': 'Design',
-    'process.step.1.desc':
-      'Brief, 3D concept, material selection. You see the visualization before we manufacture.',
-    'process.step.2.title': 'Manufacturing',
-    'process.step.2.desc':
-      'CNC, large-format print, modular aluminum, custom furniture — all in-house.',
-    'process.step.3.title': 'Transport',
-    'process.step.3.desc':
-      'Logistics for fairs across Poland and the EU. Full accountability on delivery time.',
-    'process.step.4.title': 'Installation',
-    'process.step.4.desc':
-      'On-site crew, 24/7 build until the stand is fully ready for opening day.',
-    'process.step.5.title': 'Dismantling',
-    'process.step.5.desc':
-      'After the fair — fast dismantling and warehousing of reusable elements.',
+      'We design, build, deliver and install trade fair stands in Poland and across the EU. You get a first quote within 1 business day.',
 
     'realizations.heading': 'Selected realizations',
-    'realizations.empty': 'Coming soon — first realizations are landing shortly.',
+    'realizations.empty': 'The first realizations will appear here soon.',
     'realizations.meta.client': 'Client',
     'realizations.meta.fair': 'Fair',
     'realizations.meta.year': 'Year',
@@ -143,21 +107,7 @@ export const UI = {
 
     'contact.heading': 'Tell us what you need',
     'contact.subheading':
-      'Short brief — we come back with a preliminary quote within 1 business day.',
-    'contact.form.fair': 'Fair (event name)',
-    'contact.form.date': 'Date',
-    'contact.form.area': 'Area (m²)',
-    'contact.form.budget': 'Budget (from – to)',
-    'contact.form.message': 'Stand description / what you need',
-    'contact.form.email': 'Your email',
-    'contact.form.phone': 'Phone',
-    'contact.form.consent':
-      'I consent to the processing of my data to receive a response.',
-    'contact.form.submit': 'Send brief',
-    'contact.form.success':
-      'Thanks — we will get back to you within 1 business day.',
-    'contact.form.error':
-      'Something went wrong. Please try again or email us.',
+      'Tell us which fair you are going to and how much floor space you have. We send a first quote within 1 business day.',
 
     'consent.title': 'Cookies and analytics',
     'consent.message':

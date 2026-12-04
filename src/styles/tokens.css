@@ -1,31 +1,37 @@
-/* Industrial premium palette — Strefa Expo
+/* Industrial premium palette, Strefa Expo
  * Anti-cliché: no purple gradients, no gradient text, no pastel.
- * Hue intent: ink (industrial black), rust (premium accent), concrete (warm neutral).
+ * Hue intent: ink (industrial black), rust (premium accent), concrete and bone (cool neutrals).
  */
 @theme {
-  /* Color tokens */
-  --color-ink: #0e0e0e;
-  --color-graphite: #2a2a2a;
-  --color-iron: #4a4a4a;
-  --color-steel: #7a7670;
+  /* Color tokens.
+   * Ink is the dark exhibition hall (header, hero scene, contact, footer).
+   * Bone is the hall floor (page background of the home sections), paper sits on it.
+   */
+  --color-ink: #111417;
+  --color-ink-deep: #0b0d0f;
+  --color-graphite: #2a3036;
+  --color-iron: #474d53;
+  --color-steel: #6d747a;
 
   --color-rust: #c8341a;
-  --color-rust-deep: #9b2812;
-  --color-rust-soft: #e8755e;
+  --color-rust-deep: #a52a14;
+  --color-rust-soft: #f08f78;
 
-  --color-concrete: #c9c5bd;
-  --color-bone: #e8e3da;
-  --color-paper: #f4f1ec;
-  --color-snow: #fafaf8;
+  --color-concrete: #cdd0cc;
+  --color-bone: #ecedea;
+  --color-paper: #f8f8f5;
+  --color-snow: #ffffff;
+
+  /* Hairline on dark surfaces */
+  --color-line-on-ink: rgb(255 255 255 / 0.14);
 
   /* Typography
-   * IBM Plex Sans (display + body) + IBM Plex Mono (accents).
+   * IBM Plex Sans Condensed (headings), IBM Plex Sans (body), IBM Plex Mono (labels).
    * Self-hosted via Fontsource @import in global.css.
    * Strictly NOT: Inter, Geist, Fraunces, Mona Sans, Space Grotesk, Recoleta.
    */
   --font-display:
-    'IBM Plex Sans', system-ui, -apple-system, 'Helvetica Neue', helvetica, arial,
-    sans-serif;
+    'IBM Plex Sans Condensed', 'IBM Plex Sans', 'Arial Narrow', arial, sans-serif;
   --font-body:
     'IBM Plex Sans', system-ui, -apple-system, 'Helvetica Neue', helvetica, arial,
     sans-serif;
@@ -33,10 +39,10 @@
     'IBM Plex Mono', ui-monospace, 'JetBrains Mono', menlo, monaco, monospace;
 
   /* Type scale (clamp-based, mobile-first) */
-  --text-hero: clamp(3rem, 8vw, 6rem); /* 48–96px */
-  --text-h1: clamp(2.25rem, 5vw, 4rem); /* 36–64px */
-  --text-h2: clamp(1.75rem, 3.5vw, 2.5rem); /* 28–40px */
-  --text-h3: clamp(1.25rem, 2.5vw, 1.5rem); /* 20–24px */
+  --text-hero: clamp(3rem, 8vw, 6rem); /* 48-96px */
+  --text-h1: clamp(2.25rem, 5vw, 4rem); /* 36-64px */
+  --text-h2: clamp(1.75rem, 3.5vw, 2.5rem); /* 28-40px */
+  --text-h3: clamp(1.25rem, 2.5vw, 1.5rem); /* 20-24px */
   --text-body: 1rem; /* 16px */
   --text-small: 0.8125rem; /* 13px */
 
@@ -57,6 +63,9 @@
   --space-24: 6rem; /* 96px */
   --space-36: 9rem; /* 144px */
 
+  /* Sticky header height (56px below the desktop menu breakpoint, see global.css) */
+  --header-h: 64px;
+
   /* Container widths */
   --container-prose: 68ch;
   --container-narrow: 56rem; /*  896px */
@@ -66,7 +75,7 @@
   /* Edges & motion */
   --radius-none: 0px;
   --radius-sm: 2px;
-  --radius-md: 4px; /* used sparingly — industrial = sharp */
+  --radius-md: 4px; /* used sparingly: industrial = sharp */
 
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);

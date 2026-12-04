@@ -3,6 +3,7 @@ import BaseHead from '@components/BaseHead.astro';
 import Header from '@components/Header.astro';
 import Footer from '@components/Footer.astro';
 import ConsentBanner from '@components/ConsentBanner.astro';
+import { t } from '@i18n/utils';
 import type { Locale } from '@i18n/routes';
 
 interface Props {
@@ -12,6 +13,8 @@ interface Props {
   canonicalPath?: string;
   ogImage?: string;
   noindex?: boolean;
+  /** Stopka bez odstępu u góry: dla stron, które kończą się ciemną sekcją. */
+  flushFooter?: boolean;
 }
 
 const {
@@ -21,6 +24,7 @@ const {
   canonicalPath,
   ogImage,
   noindex,
+  flushFooter = false,
 } = Astro.props;
 ---
 
@@ -37,12 +41,12 @@ const {
     />
   </head>
   <body>
-    <a href="#main" class="skip-link">Skip to main content</a>
+    <a href="#main" class="skip-link">{t(locale, 'nav.skip')}</a>
     <Header locale={locale} />
     <main id="main">
       <slot />
     </main>
-    <Footer locale={locale} />
+    <Footer locale={locale} flush={flushFooter} />
     <ConsentBanner locale={locale} />
   </body>
 </html>
