@@ -7,7 +7,7 @@ Kolejność: najpierw tematy, gdzie mamy własne fakty (Kielce, regulaminy obiek
 Znaczniki: `[ ]` czeka, `[~]` szkic na gałęzi czeka na OK Jana, `[x]` opublikowane (data), `[-]` odrzucone (powód).
 
 - [x] opublikowane 3.12.2026, `/blog/targi-kielce-2027-kalendarz` · **Kalendarz Targów Kielce 2027 dla wystawców** · `targi kielce 2027` 50 (wrzesień-październik 210), `targi kielce kalendarz` 590 (marzec 1600) · link do /stoiska-targowe/kielce · daty tylko ze strony targikielce.pl, przy każdej dacie źródło
-- [ ] **Stoisko wyspowe, narożne czy rzędowe: które wybrać** · `stoisko wyspowe` 90 (marzec 210), `stoisko narożne` 20 · ile ścian otwartych, widoczność, cena powierzchni u organizatora, wpływ na koszt zabudowy
+- [~] szkic 7.12.2026, gałąź `seo/stoisko-wyspowe` · **Stoisko wyspowe, narożne czy rzędowe: które wybrać** · `stoisko wyspowe` 90 (marzec 210), `stoisko narożne` 20 · ile ścian otwartych, widoczność, cena powierzchni u organizatora, wpływ na koszt zabudowy
 - [ ] **Projekt stoiska targowego: co dostajesz i ile to kosztuje** · `projekt stoiska targowego` 140 (marzec 320), `projektowanie stoisk targowych` 110 · uwaga: częściowo pokrywa się z `projekt-stoiska-od-czego-zaczac`; rozważyć rozbudowę tamtego wpisu zamiast nowego
 - [ ] **Wynajem stoiska targowego czy budowa na własność** · `stoisko targowe wynajem` 90 (marzec 210), `wynajem stoiska targowego` 20 · ogólne porównanie wynajmu i zakupu, bez słowa o tym, czy i co wynajmujemy
 - [ ] **Ścianka targowa: rodzaje, rozmiary, kiedy wystarczy, a kiedy potrzebna zabudowa** · `ścianka targowa` 140 (260) · intencja częściowo sklepowa (gotowe ścianki pop-up), pisać pod porównanie z zabudową
