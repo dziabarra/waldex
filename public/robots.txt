@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
 
-# Sitemap will be set once final domain is known.
-# Sitemap: https://waldex.pl/sitemap-index.xml
+Sitemap: https://strefaexpo.pl/sitemap-index.xml

@@ -49,10 +49,10 @@ export default defineConfig({
         defaultLocale: 'pl',
         locales: { pl: 'pl-PL', en: 'en' },
       },
+      // Pages with noindex must stay out of the sitemap (Search Console flags them, 14.12.2026).
       filter: (page) =>
         !page.includes('/draft/') &&
-        !page.endsWith('/404') &&
-        !page.endsWith('/404/'),
+        !/\/(404|cookies|polityka-prywatnosci|privacy-policy)\/?$/.test(page),
     }),
   ],
 });
